@@ -12,6 +12,7 @@ export default function SubmitButton() {
     >
       <div className = 'flex items-center justify-center text-sugar-milk'>
         <IconDice5
+          aria-hidden = 'true'
           className = {`${pending ? 'animate-spin' : ''} duration-300 shrink-0 transition-transform`}
           size = {25}
         />

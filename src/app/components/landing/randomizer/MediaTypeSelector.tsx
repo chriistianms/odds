@@ -27,6 +27,7 @@ export default function MediaTypeSelector() {
       <div className = 'grid grid-cols-3 relative'>
         {selected !== null && (
           <div
+            aria-hidden = 'true'
             className = 'absolute animate-selector-pill-enter bg-linear-to-b duration-100 from-bara-red inset-y-0 left-0 rounded-full to-strawberry transition-transform w-1/3'
             style = {{ transform: `translateX(${selectedIndex * 100}%)` }}
           />
