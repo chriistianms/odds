@@ -1,6 +1,6 @@
-import Randomizer from '@/app/components/landing/randomizer/Randomizer'
+import { Randomizer } from '@/app/components'
 
-export default function Home() {
+export default function Landing() {
   return (
     <>
       <div className = 'flex flex-col gap-1 items-center justify-center'>

@@ -1,0 +1,11 @@
+export interface MediaDetails {
+  backdrop_path?: string | null
+  first_air_date?: string
+  id: number
+  name?: string
+  original_language: string
+  overview?: string
+  poster_path?: string | null
+  release_date?: string
+  title?: string
+}

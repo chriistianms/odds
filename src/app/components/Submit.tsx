@@ -1,7 +1,7 @@
 import { IconDice5 } from '@tabler/icons-react'
 import { useFormStatus } from 'react-dom'
 
-export default function SubmitButton() {
+export default function Submit() {
   const { pending } = useFormStatus()
 
   return (
@@ -17,7 +17,7 @@ export default function SubmitButton() {
           size = {25}
         />
         <div
-          className = {`duration-300 ease-in-out grid ${pending ? 'grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr] pl-2 opacity-100'} transition-all`}
+          className = {`duration-300 ease-in-out grid ${pending ? 'grid-cols-[0fr]' : 'grid-cols-[1fr]'} ${pending ? 'opacity-0' : 'opacity-100 pl-2'} transition-all`}
         >
           <span
             className = {`duration-300 ease-in-out font-bold font-outfit overflow-hidden text-lg tracking-wider transition-transform ${pending ? 'translate-x-4' : 'translate-x-0'} uppercase whitespace-nowrap`}

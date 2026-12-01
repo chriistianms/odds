@@ -1,20 +1,17 @@
 import Image from 'next/image'
-import { getMediaImagesDetails, getMediaDetails, type MediaType } from '@/lib/tmdb/media'
+import type { MediaDetailsProps } from '@/types'
+import { getMediaArtwork, getMediaDetails } from '@/api'
+import { tmdbBaseImageUrl } from '@/constants'
 
-const baseImageUrl = 'https://image.tmdb.org/t/p/original'
+export default async function Details({ id, mediaType }: MediaDetailsProps) {
+  const details = await getMediaDetails({ id, mediaType })
+  if (!details) return null
+  const releaseYear = (details.release_date ?? details.first_air_date)?.slice(0, 4) || 'Unknown year'
 
-type MediaDetailsProps = {
-  id: string
-  mediaType: MediaType
-}
+  const backdropDetails = await getMediaArtwork({ artworkType: 'backdrops', id, mediaType })
 
-export default async function MediaDetails({ id, mediaType }: MediaDetailsProps) {
-  const details = await (await getMediaDetails({ id, mediaType })).json()
-
-  const backdropDetails = await getMediaImagesDetails({ id, imageType: 'backdrops', mediaType })
-
-  const posterDetails = await getMediaImagesDetails({ id, imageType: 'posters', includeTextlessPosters: !backdropDetails, mediaType })
-  const fallbackPosterDetails = await getMediaImagesDetails({ id, imageType: 'posters', includeAnyPoster: !posterDetails, mediaType })
+  const posterDetails = await getMediaArtwork({ artworkType: 'posters', id, includeTextlessPosters: !backdropDetails, mediaType })
+  const fallbackPosterDetails = await getMediaArtwork({ artworkType: 'posters', id, includeAnyPoster: !posterDetails, mediaType })
   const selectedPosterDetails = posterDetails ?? fallbackPosterDetails
 
   return (
@@ -24,11 +21,11 @@ export default async function MediaDetails({ id, mediaType }: MediaDetailsProps)
           {backdropDetails && (
             <>
               <Image
-                alt = {`${details.title ?? details.name} (${(details.release_date ?? details.first_air_date).split('-')[0]})'s backdrop`}
+                alt = {`${details.title ?? details.name} (${releaseYear})'s backdrop`}
                 className = 'h-auto w-full'
                 height = {backdropDetails.height}
                 loading = 'eager'
-                src = {`${baseImageUrl}${backdropDetails.file_path}`}
+                src = {`${tmdbBaseImageUrl}${backdropDetails.file_path}`}
                 width = {backdropDetails.width}
               />
 
@@ -46,7 +43,7 @@ export default async function MediaDetails({ id, mediaType }: MediaDetailsProps)
               </div>
 
               <div className = 'bg-lotion border-2 border-song-of-summer flex font-bold font-outfit items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase'>
-                {(details.release_date ?? details.first_air_date).split('-')[0]}
+                {releaseYear}
               </div>
 
               <div className = 'bg-lotion border-2 border-song-of-summer flex font-bold font-outfit items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase'>
@@ -59,11 +56,11 @@ export default async function MediaDetails({ id, mediaType }: MediaDetailsProps)
             <div className = 'bg-lotion border-2 border-industrial-black h-[140px] rounded-sm shrink-0 w-[91px]'>
               {selectedPosterDetails && (
                 <Image
-                  alt = {`${details.title ?? details.name} (${(details.release_date ?? details.first_air_date).split('-')[0]})'s poster`}
+                  alt = {`${details.title ?? details.name} (${releaseYear})'s poster`}
                   className = 'h-full w-full'
                   height = {selectedPosterDetails.height}
                   loading = 'eager'
-                  src = {`${baseImageUrl}${selectedPosterDetails.file_path}`}
+                  src = {`${tmdbBaseImageUrl}${selectedPosterDetails.file_path}`}
                   width = {selectedPosterDetails.width}
                 />
               )}
@@ -75,8 +72,8 @@ export default async function MediaDetails({ id, mediaType }: MediaDetailsProps)
               </h2>
 
               {!backdropDetails && (
-                <h3 className = 'uppercase font-semibold text-xl'>
-                  {mediaType} &bull; {(details.release_date ?? details.first_air_date).split('-')[0]} &bull; {details.original_language}
+                <h3 className = 'font-semibold text-xl uppercase'>
+                  {mediaType} &bull; {releaseYear} &bull; {details.original_language}
                 </h3>
               )}
             </div>

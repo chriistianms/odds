@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import brand from '@/public/brand.webp'
 
-export default function Header() {
+export default function Brand() {
   return (
     <header className = 'flex flex-col gap-4 items-center justify-center p-4 pb-0 w-full'>
       <Link

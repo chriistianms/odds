@@ -1,26 +1,27 @@
+import type { MediaChoice, MediaSelection } from '@/types'
 import { useEffect, useState } from 'react'
 
-const types = [
+const choices: MediaChoice[] = [
   { id: 'all', label: 'All', value: 'all' },
   { id: 'movies', label: 'Movies', value: 'movie' },
   { id: 'tv', label: 'TV Shows', value: 'tv' }
 ]
 
-export default function MediaTypeSelector() {
-  const [selected, setSelected] = useState<string | null>(null)
+export default function Picker() {
+  const [selected, setSelected] = useState<MediaSelection | null>(null)
 
   useEffect(() => {
     const saved = localStorage.getItem('mediaType')
 
     const frame = requestAnimationFrame(() => {
-      const savedType = types.find((type) => type.value === saved)?.value
-      setSelected(savedType ?? 'all')
+      const savedChoice = choices.find((choice) => choice.value === saved)?.value
+      setSelected(savedChoice ?? 'all')
     })
 
     return () => cancelAnimationFrame(frame)
   }, [])
 
-  const selectedIndex = types.findIndex((type) => type.value === selected)
+  const selectedIndex = choices.findIndex((choice) => choice.value === selected)
 
   return (
     <div className = 'bg-linear-to-b border border-song-of-summer from-soft-pillow mb-2 p-1 rounded-full to-cheese-powder w-[90%]'>
@@ -33,26 +34,26 @@ export default function MediaTypeSelector() {
           />
         )}
 
-        {types.map((type) => (
-          <div key = {type.id}>
+        {choices.map((choice) => (
+          <div key = {choice.id}>
             <input
+              checked = {selected === choice.value}
               className = 'peer sr-only'
-              checked = {selected === type.value}
-              id = {type.id}
+              id = {choice.id}
               name = 'mediaType'
               onChange = {() => {
-                setSelected(type.value)
-                localStorage.setItem('mediaType', type.value)
+                setSelected(choice.value)
+                localStorage.setItem('mediaType', choice.value)
               }}
               type = 'radio'
-              value = {type.value}
+              value = {choice.value}
             />
 
             <label
               className = 'duration-100 flex font-medium font-outfit items-center justify-center peer-checked:text-sugar-milk px-2 py-1 relative rounded-full text-center transition-colors w-full z-10'
-              htmlFor = {type.id}
+              htmlFor = {choice.id}
             >
-              {type.label}
+              {choice.label}
             </label>
           </div>
         ))}

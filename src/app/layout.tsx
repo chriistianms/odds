@@ -1,5 +1,5 @@
 import '@/app/globals.css'
-import Header from '@/app/components/Header'
+import { Brand } from '@/app/components'
 import type { Metadata } from 'next'
 import { Manrope, Newsreader, Outfit } from 'next/font/google'
 
@@ -10,18 +10,21 @@ const outfit = Outfit({ variable: '--outfit' })
 const fonts = [manrope, newsreader, outfit]
 
 export const metadata: Metadata = {
-  description: 'odds is a random movie and tv show picker that helps you decide what to watch, powered by the tmdb database.',
-  title: 'odds'
+  description: 'odds is movie and tv show picker that helps you decide what to watch, powered by the tmdb database.',
+  title: {
+    default: 'odds • Media randomizer',
+    template: '%s • odds'
+  }
 }
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html
       className = {fonts.map((font) => font.variable).join(' ')}
       lang = 'en'
     >
       <body className = 'bg-sugar-milk flex flex-col font-manrope gap-4 items-center justify-start min-h-screen text-industrial-black'>
-        <Header />
+        <Brand />
         <main className = 'flex flex-col gap-4 items-center justify-start px-4 w-full'>
           {children}
         </main>
