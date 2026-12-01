@@ -1,5 +1,5 @@
 import '@/app/globals.css'
-import { Brand } from '@/app/components'
+import { Brand } from '@/app/components/server'
 import type { Metadata } from 'next'
 import { Manrope, Newsreader, Outfit } from 'next/font/google'
 

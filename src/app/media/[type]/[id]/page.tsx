@@ -1,4 +1,4 @@
-import { Details, Missing, Unsupported } from '@/app/components'
+import { Details, Missing, Unsupported } from '@/app/components/server'
 import type { Metadata } from 'next'
 import type { MediaRouteProps } from '@/types'
 import { Suspense } from 'react'

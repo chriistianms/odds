@@ -1,4 +1,4 @@
-import { Randomizer } from '@/app/components'
+import { Randomizer } from '@/app/components/client'
 
 export default function Landing() {
   return (
