@@ -50,7 +50,7 @@ export default function Picker() {
             />
 
             <label
-              className = 'duration-100 flex font-medium items-center justify-center peer-checked:text-armour-wash px-2 py-2 relative rounded-full text-center transition-colors w-full z-10'
+              className = 'duration-100 flex font-inter font-medium items-center justify-center peer-checked:text-armour-wash px-2 py-2 relative rounded-full text-center transition-colors w-full z-10'
               htmlFor = {choice.id}
             >
               {choice.label}

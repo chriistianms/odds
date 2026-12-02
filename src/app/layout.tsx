@@ -26,7 +26,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     >
       <body className = 'bg-dreamless-sleep flex flex-col items-center justify-start min-h-screen'>
         <Brand />
-        <main className = 'flex flex-col items-center justify-start px-4 w-full'>
+        <main className = 'flex flex-col items-center justify-start w-full'>
           {children}
         </main>
       </body>

@@ -16,7 +16,7 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
 
   return (
     <>
-      <div className = 'flex flex-col items-center justify-start min-h-[300px] overflow-hidden rounded-4xl w-full'>
+      <div className = 'flex flex-col items-center justify-start w-full'>
         <div className = 'relative w-full'>
           {backdropDetails && (
             <>
@@ -31,33 +31,33 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
 
               <div
                 aria-hidden = 'true'
-                className = 'absolute bottom-0 h-40 inset-x-0 pointer-events-none'
+                className = 'absolute bg-linear-to-b bottom-0 from-transparent h-60 inset-x-0 pointer-events-none to-dreamless-sleep via-dreamless-sleep/55'
               />
             </>
           )}
 
           {backdropDetails && (
-            <div className = 'absolute flex gap-1 items-center justify-start left-3 top-3'>
-              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase'>
+            <div className = 'absolute flex gap-1 items-center justify-start left-4 top-4'>
+              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase bg-dire-wolf text-classic-light-buff'>
                 {mediaType}
               </div>
 
-              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase'>
+              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase bg-dire-wolf text-classic-light-buff'>
                 {releaseYear}
               </div>
 
-              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase'>
+              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase bg-dire-wolf text-classic-light-buff'>
                 {details.original_language}
               </div>
             </div>
           )}
 
-          <div className = {`${backdropDetails && '-bottom-15 absolute'} flex gap-2 ${backdropDetails ? 'items-end' : 'items-start'} justify-start ${!backdropDetails && 'pt-3'} px-3 w-full`}>
-            <div className = 'h-[140px] rounded-sm shrink-0 w-[91px]'>
+          <div className = {`${backdropDetails && '-bottom-38 absolute'} flex gap-2 ${backdropDetails ? 'items-end' : 'items-start'} justify-start ${!backdropDetails && 'pt-3'} px-4 w-full`}>
+            <div className = 'aspect-[2/3] h-45 rounded-md shrink-0 border-3 border-coconut-butter'>
               {selectedPosterDetails && (
                 <Image
                   alt = {`${details.title ?? details.name} (${releaseYear})'s poster`}
-                  className = 'h-full w-full'
+                  className = 'h-full rounded-xs w-full'
                   height = {selectedPosterDetails.height}
                   loading = 'eager'
                   src = {`${tmdbBaseImageUrl}${selectedPosterDetails.file_path}`}
@@ -66,7 +66,7 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
               )}
             </div>
 
-            <div className = 'flex flex-col gap-1 items-start justify-start min-w-0'>
+            <div className = 'flex flex-col gap-1 items-start justify-start min-w-0 text-daisy-white'>
               <h2 className = 'font-semibold leading-tight text-4xl tracking-wide truncate w-full'>
                 {details.title ?? details.name}
               </h2>

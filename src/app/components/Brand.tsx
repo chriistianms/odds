@@ -1,13 +1,19 @@
 import Link from 'next/link'
+import { BackToHome } from '@/app/components/client'
+import { Suspense } from 'react'
 
 export default function Brand() {
   return (
-    <header className = 'border-b-2 border-carbon-fibre flex gap-4 items-center justify-start p-3 w-full'>
+    <header className = 'border-b-2 border-carbon-fibre flex items-center justify-between px-4 py-3 text-cows-milk w-full'>
       <Link
         href = '/'
       >
-        <h1 className = 'font-poppins text-4xl text-cows-milk'>odds</h1>
+        <h1 className = 'font-poppins text-4xl'>odds</h1>
       </Link>
+
+      <Suspense fallback = {null}>
+        <BackToHome />
+      </Suspense>
     </header>
   )
 }
