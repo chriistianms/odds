@@ -1,6 +1,9 @@
-import type { MediaReference } from '@/types'
+import { MediaDetails, MediaType } from '@/types'
 
-export type MediaDetailsProps = MediaReference
+export interface MediaDetailsProps {
+  details: MediaDetails
+  mediaType: MediaType
+}
 
 export interface MissingMediaProps {
   id: string

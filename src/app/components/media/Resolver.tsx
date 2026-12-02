@@ -11,5 +11,5 @@ export default async function Resolver({ params }: MediaRouteProps) {
   const details = await getMediaDetails({ id, mediaType: type })
   if (!details) return <Missing id = {id} />
 
-  return <Details id = {id} mediaType = {type} />
+  return <Details details = {details} mediaType = {type} />
 }

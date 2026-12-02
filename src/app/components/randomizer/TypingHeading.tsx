@@ -13,10 +13,6 @@ export default function TypingHeading() {
   const [visibleText, setVisibleText] = useState('')
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return setVisibleText(title)
-    }
-
     let index = 0
     let deleting = false
     let timeoutId: number

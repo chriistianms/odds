@@ -1,21 +1,18 @@
 import posterPlaceholder from '@/assets/media/placeholder.webp'
 import Image from 'next/image'
 import type { MediaDetailsProps } from '@/types'
-import { getMediaArtwork, getMediaDetails } from '@/api'
+import { getMediaArtwork } from '@/api'
 import { tmdbBaseImageUrl } from '@/constants'
 
-export default async function Details({ id, mediaType }: MediaDetailsProps) {
-  const details = await getMediaDetails({ id, mediaType })
-  if (!details) return null
-
+export default async function Details({ details, mediaType }: MediaDetailsProps) {
   const releaseYear = (details.release_date ?? details.first_air_date)?.slice(0, 4) || 'Unknown year'
   const title = details.title ?? details.name
   const originalTitle = details.original_title ?? details.original_name
 
-  const backdropDetails = await getMediaArtwork({ artworkType: 'backdrops', id, mediaType })
+  const backdropDetails = await getMediaArtwork({ artworkType: 'backdrops', id: String(details.id), mediaType })
 
-  const posterDetails = await getMediaArtwork({ artworkType: 'posters', id, includeTextlessPosters: !backdropDetails, mediaType })
-  const fallbackPosterDetails = await getMediaArtwork({ artworkType: 'posters', id, includeAnyPoster: !posterDetails, mediaType })
+  const posterDetails = await getMediaArtwork({ artworkType: 'posters', id: String(details.id), includeTextlessPosters: !backdropDetails, mediaType })
+  const fallbackPosterDetails = await getMediaArtwork({ artworkType: 'posters', id: String(details.id), includeAnyPoster: !posterDetails, mediaType })
   const selectedPosterDetails = posterDetails ?? fallbackPosterDetails
 
   return (
