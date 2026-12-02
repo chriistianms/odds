@@ -26,13 +26,17 @@
   --color-daisy-white: #f8f2e3;
   --color-dire-wolf: #272727;
   --color-dreamless-sleep: #111;
+  --color-dugong: #72716d;
   --color-kiss-of-the-scorpion: #dc331c;
   --color-minotaurus-brown: #8a1f11;
   --color-peach-breeze: #feede5;
+  --color-quest-grey: #aca6a6;
   --color-wild-dove: #8c8c8a;
 
   --font-im-fell-english: var(--im-fell-english);
   --font-inter: var(--inter);
   --font-jetbrains-mono: var(--jetbrains-mono);
   --font-poppins: var(--poppins);
+  --font-tiempos-bold: var(--tiempos-bold);
+  --font-tiempos-regular: var(--tiempos-regular);
 }

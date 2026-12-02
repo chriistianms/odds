@@ -6,7 +6,10 @@ import { tmdbBaseImageUrl } from '@/constants'
 export default async function Details({ id, mediaType }: MediaDetailsProps) {
   const details = await getMediaDetails({ id, mediaType })
   if (!details) return null
+
   const releaseYear = (details.release_date ?? details.first_air_date)?.slice(0, 4) || 'Unknown year'
+  const title = details.title ?? details.name
+  const originalTitle = details.original_title ?? details.original_name
 
   const backdropDetails = await getMediaArtwork({ artworkType: 'backdrops', id, mediaType })
 
@@ -21,7 +24,7 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
           {backdropDetails && (
             <>
               <Image
-                alt = {`${details.title ?? details.name} (${releaseYear})'s backdrop`}
+                alt = {`${title} (${releaseYear})'s backdrop`}
                 className = 'h-auto w-full'
                 height = {backdropDetails.height}
                 loading = 'eager'
@@ -38,25 +41,25 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
 
           {backdropDetails && (
             <div className = 'absolute flex gap-1 items-center justify-start left-4 top-4'>
-              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase bg-dire-wolf text-classic-light-buff'>
+              <div className = 'bg-dire-wolf flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-classic-light-buff text-xs tracking-wide uppercase'>
                 {mediaType}
               </div>
 
-              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase bg-dire-wolf text-classic-light-buff'>
+              <div className = 'bg-dire-wolf flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-classic-light-buff text-xs tracking-wide uppercase'>
                 {releaseYear}
               </div>
 
-              <div className = 'flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-xs tracking-wide uppercase bg-dire-wolf text-classic-light-buff'>
+              <div className = 'bg-dire-wolf flex font-bold items-center justify-center px-2 py-1 rounded-2xl text-classic-light-buff text-xs tracking-wide uppercase'>
                 {details.original_language}
               </div>
             </div>
           )}
 
-          <div className = {`${backdropDetails && '-bottom-38 absolute'} flex gap-2 ${backdropDetails ? 'items-end' : 'items-start'} justify-start ${!backdropDetails && 'pt-3'} px-4 w-full`}>
-            <div className = 'aspect-[2/3] h-45 rounded-md shrink-0 border-3 border-coconut-butter'>
+          <div className = {`${backdropDetails && '-bottom-38 absolute'} flex gap-2 items-start justify-start ${!backdropDetails && 'pt-3'} px-4 w-full`}>
+            <div className = 'aspect-[2/3] border-3 border-coconut-butter h-45 rounded-md shrink-0'>
               {selectedPosterDetails && (
                 <Image
-                  alt = {`${details.title ?? details.name} (${releaseYear})'s poster`}
+                  alt = {`${title} (${releaseYear})'s poster`}
                   className = 'h-full rounded-xs w-full'
                   height = {selectedPosterDetails.height}
                   loading = 'eager'
@@ -66,15 +69,19 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
               )}
             </div>
 
-            <div className = 'flex flex-col gap-1 items-start justify-start min-w-0 text-daisy-white'>
-              <h2 className = 'font-semibold leading-tight text-4xl tracking-wide truncate w-full'>
-                {details.title ?? details.name}
+            <div className = {`flex flex-col gap-1 items-start justify-start ${backdropDetails && 'pt-5'}`}>
+              <h2 className = 'font-tiempos-bold leading-tight line-clamp-2 text-2xl text-daisy-white tracking-wide w-full'>
+                {title}
               </h2>
 
+              <h3 className = 'font-tiempos-regular leading-tight line-clamp-2 text-lg text-dugong tracking-wide w-full'>
+                {originalTitle !== title && originalTitle}
+              </h3>
+
               {!backdropDetails && (
-                <h3 className = 'font-semibold text-xl uppercase'>
+                <h4 className = 'text-quest-grey text-md uppercase'>
                   {mediaType} &bull; {releaseYear} &bull; {details.original_language}
-                </h3>
+                </h4>
               )}
             </div>
           </div>
