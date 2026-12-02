@@ -24,12 +24,12 @@ export default function Picker() {
   const selectedIndex = choices.findIndex((choice) => choice.value === selected)
 
   return (
-    <div className = 'bg-linear-to-b border border-song-of-summer from-soft-pillow mb-2 p-1 rounded-full to-cheese-powder w-[90%]'>
+    <div className = 'bg-chromaphobic-black p-1 rounded-full text-lg text-wild-dove w-full'>
       <div className = 'grid grid-cols-3 relative'>
         {selected !== null && (
           <div
             aria-hidden = 'true'
-            className = 'absolute animate-selector-pill-enter bg-linear-to-b duration-100 from-bara-red inset-y-0 left-0 rounded-full to-strawberry transition-transform w-1/3'
+            className = 'absolute animate-selector-pill-enter bg-crisp-cotton duration-100 inset-y-0 left-0 rounded-full transition-transform w-1/3'
             style = {{ transform: `translateX(${selectedIndex * 100}%)` }}
           />
         )}
@@ -50,7 +50,7 @@ export default function Picker() {
             />
 
             <label
-              className = 'duration-100 flex font-medium font-outfit items-center justify-center peer-checked:text-sugar-milk px-2 py-1 relative rounded-full text-center transition-colors w-full z-10'
+              className = 'duration-100 flex font-medium items-center justify-center peer-checked:text-armour-wash px-2 py-2 relative rounded-full text-center transition-colors w-full z-10'
               htmlFor = {choice.id}
             >
               {choice.label}

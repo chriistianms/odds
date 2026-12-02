@@ -1,18 +1,19 @@
 import '@/app/globals.css'
-import { Brand } from '@/app/components/server'
 import type { Metadata } from 'next'
-import { Manrope, Newsreader, Outfit } from 'next/font/google'
+import { Brand } from '@/app/components/server'
+import { IM_Fell_English, Inter, JetBrains_Mono, Poppins } from 'next/font/google' 
 
-const manrope = Manrope({ variable: '--manrope' })
-const newsreader = Newsreader({ variable: '--newsreader' })
-const outfit = Outfit({ variable: '--outfit' })
+const im_fell_english = IM_Fell_English({ variable: '--im-fell-english', weight: '400' })
+const inter = Inter({ variable: '--inter' })
+const jetbrains_mono = JetBrains_Mono({ variable: '--jetbrains-mono' })
+const poppins = Poppins({ variable: '--poppins', weight: '600' })
 
-const fonts = [manrope, newsreader, outfit]
+const fonts = [im_fell_english, inter, jetbrains_mono, poppins]
 
 export const metadata: Metadata = {
   description: 'odds is movie and tv show picker that helps you decide what to watch, powered by the tmdb database.',
   title: {
-    default: 'odds • Media randomizer',
+    default: 'odds • Media Randomizer',
     template: '%s • odds'
   }
 }
@@ -23,9 +24,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       className = {fonts.map((font) => font.variable).join(' ')}
       lang = 'en'
     >
-      <body className = 'bg-sugar-milk flex flex-col font-manrope gap-4 items-center justify-start min-h-screen text-industrial-black'>
+      <body className = 'bg-dreamless-sleep flex flex-col items-center justify-start min-h-screen'>
         <Brand />
-        <main className = 'flex flex-col gap-4 items-center justify-start px-4 w-full'>
+        <main className = 'flex flex-col items-center justify-start px-4 w-full'>
           {children}
         </main>
       </body>

@@ -13,27 +13,20 @@
 @theme {
   --animate-selector-pill-enter: selector-pill-enter 100ms;
 
-  --color-almeja: #f5e1ca;
-  --color-bara-red: #e95a6d;
-  --color-barley-corn: #b89259;
-  --color-blank-canvas: #fff0d7;
-  --color-bread-and-butter: #ffd283;
-  --color-bridal-heath: #fffbf4;
-  --color-caribbean-coral: #bf7961;
-  --color-cheese-powder: #ffe5bf;
-  --color-cornmeal: #ffd68f;
-  --color-fatback: #fff7ed;
-  --color-grey-summit: #9695901f;
-  --color-industrial-black: #332a27;
-  --color-just-peachy: #f9c275;
-  --color-lotion: #fffdf9;
-  --color-soft-pillow: #fff5e6;
-  --color-song-of-summer: #ffe8b6;
-  --color-strawberry: #f62440;
-  --color-sugar-milk: #fffaf3;
-  --color-sweet-cherry-red: #801a28;
+  --color-antique-paper: #f4f0e9;
+  --color-armour-wash: #030302;
+  --color-brindle: #81766a;
+  --color-carbon-fibre: #2d2d2d;
+  --color-chromaphobic-black: #292929;
+  --color-cows-milk: #f1ece5;
+  --color-crisp-cotton: #f5f1e7;
+  --color-dreamless-sleep: #111;
+  --color-kiss-of-the-scorpion: #dc331c;
+  --color-peach-breeze: #feede5;
+  --color-wild-dove: #8c8c8a;
 
-  --font-manrope: var(--manrope);
-  --font-newsreader: var(--newsreader);
-  --font-outfit: var(--outfit);
+  --font-im-fell-english: var(--im-fell-english);
+  --font-inter: var(--inter);
+  --font-jetbrains-mono: var(--jetbrains-mono);
+  --font-poppins: var(--poppins);
 }
