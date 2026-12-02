@@ -1,17 +1,18 @@
 @import 'tailwindcss';
 
 @keyframes selector-pill-enter {
-  from {
-    opacity: 0;
-  }
+  from { opacity: 0; }
 
-  to {
-    opacity: 1;
-  }
+  to { opacity: 1; }
+}
+
+@keyframes typing-blink {
+  50% { opacity: 0; }
 }
 
 @theme {
   --animate-selector-pill-enter: selector-pill-enter 100ms;
+  --animate-typing-blink: typing-blink 1s steps(1, end) infinite;
 
   --color-antique-paper: #f4f0e9;
   --color-armour-wash: #030302;
