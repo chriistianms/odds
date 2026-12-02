@@ -1,31 +1,19 @@
 'use server'
 
-import type { MediaType } from '@/types'
-import { discoverMedia } from '@/api'
+import type { MediaSelection } from '@/types'
+import { isMediaType } from '@/utils'
+import { pickRandomMedia } from '@/services'
 import { redirect } from 'next/navigation'
 
 export async function randomizeMedia(formData: FormData) {
-  const userSelection = formData.get('mediaType')
-  let mediaType: MediaType
+  const selected = formData.get('mediaType')
+  const selection: MediaSelection =
+    typeof selected === 'string' &&
+    (selected === 'all' || isMediaType(selected))
+      ? selected
+      : 'all'
 
-  switch (userSelection) {
-    case 'movie':
-      mediaType = 'movie'
-      break
+  const pick = await pickRandomMedia(selection)
 
-    case 'tv':
-      mediaType = 'tv'
-      break
-
-    default:
-      mediaType = Math.random() < 0.5 ? 'movie' : 'tv'
-  }
-
-  const page = Math.floor(Math.random() * 500) + 1
-
-  const discovery = await discoverMedia({ mediaType, page })
-
-  const candidate = discovery.results[Math.floor(Math.random() * discovery.results.length)]
-
-  redirect(`/media/${mediaType}/${candidate.id}`)
+  redirect(`/media/${pick.mediaType}/${pick.id}`)
 }
