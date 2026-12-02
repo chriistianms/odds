@@ -1,5 +1,6 @@
 import type { MediaChoice, MediaSelection } from '@/types'
 import { useEffect, useState } from 'react'
+import { vibrate } from '@/utils'
 
 const choices: MediaChoice[] = [
   { id: 'all', label: 'All', value: 'all' },
@@ -41,6 +42,7 @@ export default function Picker() {
               className = 'peer sr-only'
               id = {choice.id}
               name = 'mediaType'
+              onClick = {vibrate}
               onChange = {() => {
                 setSelected(choice.value)
                 localStorage.setItem('mediaType', choice.value)

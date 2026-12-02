@@ -7,7 +7,7 @@ export default function Randomizer() {
   return (
     <form
       action = {randomizeMedia}
-      className = 'flex flex-col gap-6 items-center justify-start px-4 w-full'
+      className = 'flex flex-col gap-10 items-center justify-start px-4 w-full'
     >
       <Picker />
       <Submit />
