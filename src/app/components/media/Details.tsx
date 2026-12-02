@@ -1,3 +1,4 @@
+import posterPlaceholder from '@/assets/media/placeholder.webp'
 import Image from 'next/image'
 import type { MediaDetailsProps } from '@/types'
 import { getMediaArtwork, getMediaDetails } from '@/api'
@@ -57,7 +58,7 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
 
           <div className = {`${backdropDetails && '-bottom-38 absolute'} flex gap-2 items-start justify-start ${!backdropDetails && 'pt-3'} px-4 w-full`}>
             <div className = 'aspect-[2/3] border-3 border-coconut-butter h-45 rounded-md shrink-0'>
-              {selectedPosterDetails && (
+              {selectedPosterDetails ? (
                 <Image
                   alt = {`${title} (${releaseYear})'s poster`}
                   className = 'h-full rounded-xs w-full'
@@ -65,6 +66,12 @@ export default async function Details({ id, mediaType }: MediaDetailsProps) {
                   loading = 'eager'
                   src = {`${tmdbBaseImageUrl}${selectedPosterDetails.file_path}`}
                   width = {selectedPosterDetails.width}
+                />
+              ) : (
+                <Image
+                  alt = 'No poster available'
+                  className = 'h-full rounded-xs w-full'
+                  src = {posterPlaceholder}
                 />
               )}
             </div>
