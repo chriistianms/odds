@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { BackToHome } from '@/app/components/client'
 import { Suspense } from 'react'
-import { vibrate } from '@/utils'
+import { vibrate } from '@/utils/client'
 
 export default function Brand() {
   return (

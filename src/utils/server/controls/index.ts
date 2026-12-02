@@ -1,2 +1,3 @@
+import 'server-only'
+
 export { isMediaType } from '@/utils/guard'
-export { vibrate } from '@/utils/vibrate'
