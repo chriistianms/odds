@@ -1,28 +1,38 @@
 import 'server-only'
-import type { ArtworkImage, ArtworkRequest, MediaReference } from '@/types'
+import type { ArtworkCategory, ArtworkImage, MediaReference } from '@/types'
 import { request } from '@/api'
 
-export async function getMediaArtwork({ artworkType, id, includeAnyPoster = false, includeTextlessPosters = false, mediaType }: ArtworkRequest): Promise<ArtworkImage | undefined> {
+export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
+  const artworkType: ArtworkCategory = 'backdrops'
+
   const res = await request({
     endpoint: `${mediaType}/${id}/images`,
-    params: { include_image_language: (artworkType === 'backdrops') || includeTextlessPosters ? 'en,null' : 'en' }
+    params: { include_image_language: 'en,null' }
   })
 
   const data = await res.json()
 
-  if (includeAnyPoster) {
-    const alternativePosters = await getAlternateArtwork({ id, mediaType })
-
-    return alternativePosters?.posters?.[0]
-  }
-
-  return data?.[artworkType]?.[0]
+  return data[artworkType][0]
 }
 
-async function getAlternateArtwork({ id, mediaType }: MediaReference): Promise<{ posters?: ArtworkImage[] } | undefined> {
+export async function getMediaPoster({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
+  const artworkType: ArtworkCategory = 'posters'
+
   const res = await request({
-    endpoint: `${mediaType}/${id}/images`
+    endpoint: `${mediaType}/${id}/images`,
+    params: { include_image_language: 'en' }
   })
 
-  return res.json()
+  let data = await res.json()
+
+  if (!data?.[artworkType]?.[0]) {
+    const alternative = await request({
+      endpoint: `${mediaType}/${id}/images`,
+      params: { include_image_language: 'en,null' }
+    })
+
+    data = await alternative.json()
+  }
+
+  return data[artworkType][0]
 }

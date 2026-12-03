@@ -1,6 +1,9 @@
 import 'server-only'
 
+export { default as Backdrop } from '@/app/components/media/hero/Backdrop'
+export { default as Billboard } from '@/app/components/media/hero/Billboard'
 export { default as Brand } from '@/app/components/navigation/Brand'
+export { default as Masthead } from '@/app/components/media/hero/Masthead'
 export { default as Missing } from '@/app/components/media/Missing'
 export { default as Renderer } from '@/app/components/media/Renderer'
 export { default as Resolver } from '@/app/components/media/Resolver'
