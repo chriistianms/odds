@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { usePathname } from 'next/navigation'
-import { vibrate } from '@/utils/client'
+import { vibrate } from '@/utils'
 
 export default function BackToHome() {
   const pathname = usePathname()

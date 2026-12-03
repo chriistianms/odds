@@ -1,7 +1,7 @@
 'use server'
 
 import type { MediaSelection } from '@/types'
-import { isMediaType } from '@/utils/server'
+import { isMediaType } from '@/utils'
 import { pickRandomMedia } from '@/services'
 import { redirect } from 'next/navigation'
 

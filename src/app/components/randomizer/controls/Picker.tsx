@@ -1,6 +1,6 @@
 import type { MediaChoice, MediaSelection } from '@/types'
 import { useEffect, useState } from 'react'
-import { vibrate } from '@/utils/client'
+import { vibrate } from '@/utils'
 
 const choices: MediaChoice[] = [
   { id: 'all', label: 'All', value: 'all' },

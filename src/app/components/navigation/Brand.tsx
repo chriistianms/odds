@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { BackToHome } from '@/app/components/client'
+import { BackToHome } from '@/app/components'
 import { Suspense } from 'react'
-import { vibrate } from '@/utils/client'
+import { vibrate } from '@/utils'
 
 export default function Brand() {
   return (
