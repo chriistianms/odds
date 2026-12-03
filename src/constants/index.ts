@@ -1,1 +1,1 @@
-export { tmdbApiKey, tmdbBaseImageUrl, tmdbBaseUrl } from '@/constants/endpoint'
+export { tmdbBaseImageUrl } from '@/constants/media/image'

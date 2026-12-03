@@ -1,4 +1,4 @@
-import { MediaDetails, MediaType } from '@/types'
+import type { MediaDetails, MediaType } from '@/types'
 
 export interface MediaDetailsProps {
   details: MediaDetails

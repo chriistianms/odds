@@ -1,5 +1,3 @@
-export { getMediaArtwork } from '@/api/artwork'
-
-export { discoverMedia, getMediaDetails } from '@/api/discovery'
-
-export { request } from '@/api/request'
+export { discoverMedia, getMediaDetails } from '@/api/media/discovery'
+export { getMediaArtwork } from '@/api/media/artwork'
+export { request } from '@/api/request/request'

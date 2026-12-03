@@ -1,7 +1,7 @@
 import type { MediaRouteProps } from '@/types'
 import type { Metadata } from 'next'
 import { getMediaDetails } from '@/api'
-import { isMediaType } from '@/utils/server/controls'
+import { isMediaType } from '@/utils'
 
 export async function generateMetadata({ params }: MediaRouteProps): Promise<Metadata> {
   const { id, type } = await params

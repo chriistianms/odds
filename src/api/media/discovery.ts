@@ -1,6 +1,6 @@
 import 'server-only'
 import type { DiscoveryParameters, DiscoveryResponse, MediaDetails, MediaReference } from '@/types'
-import { request } from '@/api'
+import { request } from '@/api/controls'
 
 export async function discoverMedia({ mediaType, page }: DiscoveryParameters): Promise<DiscoveryResponse> {
   const res = await request({

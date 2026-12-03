@@ -1,3 +1,3 @@
 import 'server-only'
 
-export { pickRandomMedia } from '@/services/randomization'
+export { pickRandomMedia } from '@/services/media/randomization'

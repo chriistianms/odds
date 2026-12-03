@@ -1,1 +1,1 @@
-export { randomizeMedia } from '@/app/actions/random'
+export { randomizeMedia } from '@/app/actions/media/random'

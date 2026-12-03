@@ -1,3 +1,3 @@
 'use client'
 
-export { vibrate } from '@/utils/vibrate'
+export { vibrate } from '@/utils/feedback/vibrate'

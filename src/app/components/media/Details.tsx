@@ -1,5 +1,5 @@
-import posterPlaceholder from '@/assets/media/placeholder.webp'
 import Image from 'next/image'
+import posterPlaceholder from '@/assets/media/placeholder.webp'
 import type { MediaDetailsProps } from '@/types'
 import { getMediaArtwork } from '@/api'
 import { tmdbBaseImageUrl } from '@/constants'

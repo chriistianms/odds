@@ -1,4 +1,4 @@
 import 'server-only'
 
-export { generateMetadata } from '@/utils/metadata'
-export { isMediaType } from '@/utils/server/controls'
+export { generateMetadata } from '@/utils/metadata/metadata'
+export { isMediaType } from '@/utils'

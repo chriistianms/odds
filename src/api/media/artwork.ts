@@ -1,6 +1,6 @@
 import 'server-only'
 import type { ArtworkImage, ArtworkRequest, MediaReference } from '@/types'
-import { request } from '@/api'
+import { request } from '@/api/controls'
 
 export async function getMediaArtwork({ artworkType, id, includeAnyPoster = false, includeTextlessPosters = false, mediaType }: ArtworkRequest): Promise<ArtworkImage | undefined> {
   const res = await request({

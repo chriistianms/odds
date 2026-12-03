@@ -1,7 +1,7 @@
 import '@/app/globals.css'
 import localFont from 'next/font/local'
 import type { Metadata } from 'next'
-import { Brand } from '@/app/components/server'
+import { Brand } from '@/app/components'
 import { IM_Fell_English, Inter, JetBrains_Mono, Poppins } from 'next/font/google'
 
 const im_fell_english = IM_Fell_English({ variable: '--im-fell-english', weight: '400' })
