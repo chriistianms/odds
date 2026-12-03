@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { BackToHome } from '@/app/components'
+import { BackToHome } from '@/app/components/client'
 import { Suspense } from 'react'
 import { vibrate } from '@/utils'
 

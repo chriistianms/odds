@@ -1,4 +1,4 @@
-import { Randomizer, TypingHeading } from '@/app/components'
+import { Randomizer, TypingHeading } from '@/app/components/client'
 
 export default function Landing() {
   return (

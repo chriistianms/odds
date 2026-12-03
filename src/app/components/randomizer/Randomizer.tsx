@@ -1,6 +1,6 @@
 'use client'
 
-import { Picker, Submit } from '@/app/components'
+import { Picker, Submit } from '@/app/components/client'
 import { randomizeMedia } from '@/app/actions'
 
 export default function Randomizer() {

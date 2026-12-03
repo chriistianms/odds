@@ -1,5 +1,5 @@
 import type { MediaRouteProps } from '@/types'
-import { Missing, Renderer, Unsupported } from '@/app/components'
+import { Missing, Renderer, Unsupported } from '@/app/components/server'
 import { getMediaDetails } from '@/api'
 import { isMediaType } from '@/utils'
 

@@ -1,5 +1,5 @@
 import type { MediaRouteProps } from '@/types'
-import { Resolver } from '@/app/components'
+import { Resolver } from '@/app/components/server'
 import { Suspense } from 'react'
 
 export { generateMetadata } from '@/utils/server'
