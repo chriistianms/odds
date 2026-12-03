@@ -1,10 +1,10 @@
 import Image from 'next/image'
 import posterPlaceholder from '@/assets/media/placeholder.webp'
-import { MediaDetailsProps } from '@/types'
+import { BillboardProps } from '@/types'
 import { getMediaPoster } from '@/api'
 import { tmdbBaseImageUrl } from '@/constants'
 
-export default async function Billboard({ details, mediaType }: MediaDetailsProps) {
+export default async function Billboard({ details, hasBackdrop, mediaType }: BillboardProps) {
   const id = String(details.id)
   const imageDetails = await getMediaPoster({ id, mediaType })
 
@@ -13,7 +13,7 @@ export default async function Billboard({ details, mediaType }: MediaDetailsProp
   const title = details.title ?? details.name ?? 'Unknown title'
 
   return (
-    <div className = 'flex gap-2 items-start justify-start px-4 w-full z-2'>
+    <div className = 'flex gap-2 items-start justify-start p-4 w-full z-2'>
         <div className = 'aspect-[2/3] border-3 border-coconut-butter h-45 rounded-md shrink-0'>
           {imageDetails ? (
             <Image
@@ -33,12 +33,12 @@ export default async function Billboard({ details, mediaType }: MediaDetailsProp
           )}
         </div>
 
-        <div className = 'flex flex-col gap-1 items-start justify-start pt-5'>
+        <div className = {`flex flex-col gap-1 items-start justify-start ${hasBackdrop && 'pt-5'}`}>
           <h2 className = 'font-tiempos-bold leading-tight line-clamp-2 text-2xl text-daisy-white tracking-wide w-full'>
             {title}
           </h2>
 
-          <h3 className = 'font-tiempos-regular leading-tight line-clamp-2 text-lg text-dugong tracking-wide w-full'>
+          <h3 className = 'font-tiempos-regular leading-tight line-clamp-2 text-dugong text-lg tracking-wide w-full'>
             {originalTitle !== title && originalTitle}
           </h3>
         </div>

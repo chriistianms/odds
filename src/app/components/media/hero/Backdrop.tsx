@@ -1,25 +1,22 @@
 import Image from 'next/image'
-import { MediaDetailsProps } from '@/types'
-import { getMediaBackdrop } from '@/api'
+import { BackdropProps } from '@/types'
 import { tmdbBaseImageUrl } from '@/constants'
 
-export default async function Backdrop({ details, mediaType }: MediaDetailsProps) {
-  const id = String(details.id)
-  const imageDetails = await getMediaBackdrop({ id, mediaType })
-  if (!imageDetails) return null
+export default async function Backdrop({ backdropDetails, details }: BackdropProps) {
+  if (!backdropDetails) return null
 
   const releaseYear = (details.release_date ?? details.first_air_date)?.slice(0, 4) || 'Unknown year'
   const title = details.title ?? details.name ?? 'Unknown title'
 
   return (
-    <div className = '-mb-7 relative w-full'>
+    <div className = '-mb-11 relative w-full'>
       <Image
         alt = {`${title} (${releaseYear})'s backdrop`}
         className = 'h-auto w-full'
-        height = {imageDetails.height}
+        height = {backdropDetails.height}
         loading = 'eager'
-        src = {`${tmdbBaseImageUrl}${imageDetails.file_path}`}
-        width = {imageDetails.width}
+        src = {`${tmdbBaseImageUrl}${backdropDetails.file_path}`}
+        width = {backdropDetails.width}
       />
 
       <div

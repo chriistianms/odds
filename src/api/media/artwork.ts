@@ -34,5 +34,13 @@ export async function getMediaPoster({ id, mediaType }: MediaReference): Promise
     data = await alternative.json()
   }
 
-  return data[artworkType][0]
+  if (!data?.[artworkType]?.[0]) {
+    const anyLanguage = await request({
+      endpoint: `${mediaType}/${id}/images`
+    })
+
+    data = await anyLanguage.json()
+  }
+
+  return data?.[artworkType]?.[0]
 }
