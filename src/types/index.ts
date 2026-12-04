@@ -1,5 +1,5 @@
 export type { ArtworkCategory, ArtworkImage, ArtworkRequest } from '@/types/api/images'
-export type { BackdropProps, BillboardProps } from '@/types/media/hero'
+export type { BackdropProps, BillboardProps, EssentialsProps, PosterProps } from '@/types/media/hero'
 export type { DiscoveryParameters, MediaReference, MediaType } from '@/types/media/media'
 export type { DiscoveryResponse } from '@/types/api/discovery'
 export type { MediaChoice, MediaSelection } from '@/types/media/selection'
