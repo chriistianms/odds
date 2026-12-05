@@ -1,10 +1,12 @@
 import type { MediaReference } from '@/types'
 
-export type ArtworkCategory = 'backdrops' | 'logos' | 'posters'
+export type ArtworkCategory = 'backdrops' | 'posters'
 
 export interface ArtworkImage {
   file_path: string
   height: number
+  vote_average: number
+  vote_count: number
   width: number
 }
 

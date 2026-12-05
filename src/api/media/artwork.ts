@@ -1,5 +1,6 @@
 import 'server-only'
 import type { ArtworkCategory, ArtworkImage, MediaReference } from '@/types'
+import { getBestRatedArtwork } from '@/utils'
 import { request } from '@/api'
 
 export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
@@ -10,9 +11,17 @@ export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promi
     params: { include_image_language: 'en,null' }
   })
 
-  const data = await res.json()
+  let data = await res.json()
 
-  return data[artworkType][0]
+  if (!data?.[artworkType]?.[0]) {
+    const anyLanguage = await request({
+      endpoint: `${mediaType}/${id}/images`
+    })
+
+    data = await anyLanguage.json()
+  }
+
+  return getBestRatedArtwork(data?.[artworkType])
 }
 
 export async function getMediaPoster({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
@@ -42,5 +51,5 @@ export async function getMediaPoster({ id, mediaType }: MediaReference): Promise
     data = await anyLanguage.json()
   }
 
-  return data?.[artworkType]?.[0]
+  return getBestRatedArtwork(data?.[artworkType])
 }
