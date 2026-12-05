@@ -21,6 +21,7 @@ export default async function Billboard({ details, hasBackdrop, mediaType }: Bil
       <Essentials
         details = {details}
         hasBackdrop = {hasBackdrop}
+        mediaType = {mediaType}
         releaseYear = {releaseYear}
         title = {title}
       />

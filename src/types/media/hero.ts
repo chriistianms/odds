@@ -1,5 +1,5 @@
 import type { ImageProps } from 'next/image'
-import { ArtworkImage, MediaDetails, MediaDetailsProps } from '@/types'
+import { ArtworkImage, MediaDetails, MediaDetailsProps, MediaType } from '@/types'
 
 export interface BackdropProps {
   backdropDetails: ArtworkImage
@@ -13,6 +13,7 @@ export interface BillboardProps extends MediaDetailsProps {
 export interface EssentialsProps {
   details: MediaDetails
   hasBackdrop: boolean
+  mediaType: MediaType
   releaseYear: string
   title: string
 }
