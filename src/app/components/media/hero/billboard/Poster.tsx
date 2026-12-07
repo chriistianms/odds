@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { IconX } from '@tabler/icons-react'
 import { PosterProps } from '@/types'
 import { useRef } from 'react'
+import { vibrate } from '@/utils'
 
 export default function Poster({ alt, imageDetails, src }: PosterProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -27,7 +28,10 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
         <div className = 'bg-armour-wash/90 flex h-full items-center justify-center relative w-full'>
           <button
             className = 'absolute bg-thamar-black border-2 border-armour-wash p-2 right-4 rounded-full text-cows-milk top-4 z-3'
-            onClick = {() => dialogRef.current?.close()}
+            onClick = {() => {
+              vibrate()
+              dialogRef.current?.close()
+            }}
           >
             <IconX size = {30} stroke = {3} />
           </button>
