@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+@keyframes poster-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes selector-pill-enter {
   from { opacity: 0; }
 
@@ -11,6 +22,7 @@
 }
 
 @theme {
+  --animate-poster-grow: poster-grow 220ms;
   --animate-selector-pill-enter: selector-pill-enter 100ms;
   --animate-typing-blink: typing-blink 1s steps(1, end) infinite;
 
@@ -32,6 +44,7 @@
   --color-minotaurus-brown: #8a1f11;
   --color-peach-breeze: #feede5;
   --color-quest-grey: #aca6a6;
+  --color-thamar-black: #181818;
   --color-wild-dove: #8c8c8a;
 
   --font-im-fell-english: var(--im-fell-english);
