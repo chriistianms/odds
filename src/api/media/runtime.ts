@@ -1,20 +1,9 @@
 import 'server-only'
 import { request } from '@/api'
+import type { SeasonResponse, TvShowResponse } from '@/types'
 import { runtimeConverter } from '@/utils'
 
-interface TvShowResponse {
-  seasons: Array<{
-    season_number: number
-  }>
-}
-
-interface SeasonResponse {
-  episodes: Array<{
-    runtime: number | null
-  }>
-}
-
-export async function getTvShowRuntime(id: string): Promise<string> {
+export async function getTvShowRuntime(id: string): Promise<string | null> {
   const res = await request({
     endpoint: `tv/${id}`
   })
