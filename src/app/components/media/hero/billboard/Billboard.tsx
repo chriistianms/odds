@@ -1,12 +1,21 @@
 import posterPlaceholder from '@/assets/media/placeholder.webp'
 import { BillboardProps } from '@/types'
 import { Essentials, Poster } from '@/app/components/client'
-import { getMediaPoster } from '@/api'
+import { Suspense } from 'react'
+import { getMediaPoster, getTvShowRuntime } from '@/api'
+import { runtimeConverter } from '@/utils'
 import { tmdbBaseImageUrl } from '@/constants'
 
 export default async function Billboard({ details, hasBackdrop, mediaType }: BillboardProps) {
-  const mediaid = String(details.id)
-  const imageDetails = await getMediaPoster({ id: mediaid, mediaType })
+  const mediaId = String(details.id)
+
+  const imageDetails = await getMediaPoster({ id: mediaId, mediaType })
+
+  const runtime = mediaType === 'movie' ? (
+    runtimeConverter(details.runtime)
+  ) : (
+    await getTvShowRuntime(mediaId)
+  )
 
   const title = details.title ?? details.name ?? 'Unknown title'
   const releaseYear = (details.release_date ?? details.first_air_date)?.slice(0, 4) || 'Unknown year'
@@ -18,13 +27,16 @@ export default async function Billboard({ details, hasBackdrop, mediaType }: Bil
     <div className = 'flex gap-2 items-start justify-start p-4 w-full z-2'>
       <Poster alt = {alt} imageDetails = {imageDetails!} src = {src} />
 
-      <Essentials
-        details = {details}
-        hasBackdrop = {hasBackdrop}
-        mediaType = {mediaType}
-        releaseYear = {releaseYear}
-        title = {title}
-      />
+      <Suspense fallback = {<p>loading essential data...</p>}>
+        <Essentials
+          details = {details}
+          hasBackdrop = {hasBackdrop}
+          mediaType = {mediaType}
+          releaseYear = {releaseYear}
+          title = {title}
+          tvShowRuntime = {runtime}
+        />
+      </Suspense>
     </div>
   )
 }

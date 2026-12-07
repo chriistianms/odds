@@ -1,9 +1,10 @@
 import Link from 'next/link'
+import React from 'react'
 import { EssentialsProps } from '@/types'
 import { tmdbPublicBaseUrl } from '@/constants'
 import { vibrate } from '@/utils'
 
-export default function Essentials({ details, hasBackdrop, mediaType, releaseYear, title }: EssentialsProps) {
+export default function Essentials({ details, hasBackdrop, mediaType, releaseYear, title, tvShowRuntime = '' }: EssentialsProps) {
   const differentTitleTags = [
     'h2',
     'h3'
@@ -11,8 +12,16 @@ export default function Essentials({ details, hasBackdrop, mediaType, releaseYea
 
   const originalTitle = details.original_title ?? details.original_name ?? 'Unknown original title'
 
+  const displayedMediaType = mediaType === 'movie' ? 'Movie' : 'TV Show'
+
+  const essentials = [
+    releaseYear,
+    displayedMediaType,
+    tvShowRuntime
+  ]
+
   return (
-    <div className = {`flex flex-col gap-1 items-start justify-start ${hasBackdrop && 'pt-5'}`}>
+    <div className = {`flex flex-col gap-2 items-start justify-start ${hasBackdrop && 'pt-5'}`}>
       {differentTitleTags.map((Tag) => {
         const isFirstTitle = Tag === 'h2'
         const isOriginalTitleDifferent = originalTitle !== title
@@ -35,6 +44,22 @@ export default function Essentials({ details, hasBackdrop, mediaType, releaseYea
           </Link>
         )
       })}
+
+      <div className = 'flex gap-1 items-center justify-start text-march-wind text-sm'>
+        {essentials.map((bit, key) => {
+          if (!bit) return
+
+          const isFirst = key === 0
+
+          return (
+            <React.Fragment key = {key}>
+              {!isFirst && <span>&middot;</span>}
+
+              <p>{bit}</p>
+            </React.Fragment>
+          )
+        })}
+      </div>
     </div>
   )
 }

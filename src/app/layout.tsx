@@ -28,7 +28,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       className = {fonts.map((font) => font.variable).join(' ')}
       lang = 'en'
     >
-      <body className = 'bg-dreamless-sleep flex flex-col items-center justify-start min-h-screen'>
+      <body className = 'bg-dreamless-sleep flex flex-col font-inter items-center justify-start min-h-screen'>
         <Brand />
         <main className = 'flex flex-col items-center justify-start w-full'>
           {children}

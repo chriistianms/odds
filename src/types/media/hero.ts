@@ -16,6 +16,7 @@ export interface EssentialsProps {
   mediaType: MediaType
   releaseYear: string
   title: string
+  tvShowRuntime: string
 }
 
 export interface PosterProps {
