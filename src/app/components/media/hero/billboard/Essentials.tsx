@@ -21,7 +21,7 @@ export default function Essentials({ details, hasBackdrop, mediaType, releaseYea
   ]
 
   return (
-    <div className = {`flex flex-col gap-2 items-start ${hasBackdrop && 'pt-5'}`}>
+    <div className = {`flex flex-col flex-1 gap-2 items-start min-w-0 ${hasBackdrop && 'pt-5'}`}>
       {differentTitleTags.map((Tag) => {
         const isFirstTitle = Tag === 'h1'
         const isOriginalTitleDifferent = originalTitle !== title
@@ -38,14 +38,14 @@ export default function Essentials({ details, hasBackdrop, mediaType, releaseYea
             rel = 'noopener noreferrer'
             target = '_blank'
           >
-            <Tag className = {`${isFirstTitle ? 'font-tiempos-bold' : 'font-tiempos-regular-italic'} leading-tight line-clamp-2 ${isFirstTitle ? 'text-2xl text-daisy-white' : 'text-dugong text-lg'} tracking-wide w-full`}>
+            <Tag className = {`${isFirstTitle ? 'font-tiempos-bold' : 'font-tiempos-regular-italic'} leading-tight line-clamp-2 ${isFirstTitle ? 'text-2xl text-daisy-white' : 'text-dugong text-lg'} tracking-wide w-full wrap-break-word`}>
               {isFirstTitle ? title : originalTitle}
             </Tag>
           </Link>
         )
       })}
 
-      <div className = 'flex gap-1 items-center text-march-wind text-sm'>
+      <div className = 'flex flex-wrap gap-1 items-center text-march-wind text-sm'>
         {essentials.map((bit, key) => {
           if (!bit) return
 
