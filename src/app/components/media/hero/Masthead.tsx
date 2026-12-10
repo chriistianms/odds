@@ -7,7 +7,7 @@ export default async function Masthead({ details, mediaType }: MediaDetailsProps
   const backdropDetails = await getMediaBackdrop({ id: String(details.id), mediaType })
 
   return (
-    <div className = 'flex flex-col items-center justify-start w-full'>
+    <div className = 'flex flex-col items-center w-full'>
       <Suspense
         fallback = {
           <div aria-hidden = 'true' className = '-mb-11 aspect-video w-full' />

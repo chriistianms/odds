@@ -9,10 +9,11 @@ export default function Brand() {
   return (
     <header className = 'border-b-2 border-carbon-fibre flex items-center justify-between px-4 py-3 text-cows-milk w-full'>
       <Link
+        className = 'font-poppins text-4xl'
         href = '/'
         onClick = {vibrate}
       >
-        <h1 className = 'font-poppins text-4xl'>odds</h1>
+        odds
       </Link>
 
       <Suspense fallback = {null}>

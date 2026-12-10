@@ -13,8 +13,8 @@ export default function TypingHeading() {
   const [visibleText, setVisibleText] = useState('')
 
   useEffect(() => {
-    let index = 0
     let deleting = false
+    let index = 0
     let timeoutId: number
 
     const step = () => {
@@ -48,12 +48,12 @@ export default function TypingHeading() {
   }, [])
 
   return (
-    <h2 className = 'font-im-fell-english min-h-[3lh] text-6xl text-antique-paper text-center whitespace-pre-line'>
+    <h1 className = 'font-im-fell-english min-h-[3lh] text-5xl text-antique-paper text-center whitespace-pre-line'>
       {visibleText}
       <span
         aria-hidden = 'true'
         className = 'animate-typing-blink bg-antique-paper h-[0.7em] inline-block ml-1 rounded w-[0.05em]'
       />
-    </h2>
+    </h1>
   )
 }

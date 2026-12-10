@@ -11,7 +11,13 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
 
   return (
     <>
-      <button onClick = {() => dialogRef.current?.showModal()} type = 'button'>
+      <button
+        onClick = {() => {
+          vibrate()
+          dialogRef.current?.showModal()
+        }}
+        type = 'button'
+      >
         <div className = 'aspect-[2/3] border-3 border-coconut-butter h-45 rounded-md shrink-0'>
           <Image
             alt = {alt}
@@ -39,7 +45,9 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
           <Image
             alt = {alt}
             className = 'object-contain p-4 animate-poster-grow'
-            fill sizes = '100vw'
+            fill
+            loading = 'eager'
+            sizes = '100vw'
             src = {src}
           />
         </div>

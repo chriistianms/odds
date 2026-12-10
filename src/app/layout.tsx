@@ -4,20 +4,43 @@ import type { Metadata } from 'next'
 import { Brand } from '@/app/components/server'
 import { IM_Fell_English, Inter, JetBrains_Mono, Poppins } from 'next/font/google'
 
-const im_fell_english = IM_Fell_English({ variable: '--im-fell-english', weight: '400' })
-const inter = Inter({ variable: '--inter' })
-const jetbrains_mono = JetBrains_Mono({ variable: '--jetbrains-mono' })
-const poppins = Poppins({ variable: '--poppins', weight: '600' })
+const imFellEnglish = IM_Fell_English({
+  variable: '--im-fell-english',
+  weight: '400'
+})
+const inter = Inter({
+  variable: '--inter'
+})
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--jetbrains-mono'
+})
+const poppins = Poppins({
+  variable: '--poppins',
+  weight: '600'
+})
 
-const tiemposBold = localFont({ src: './fonts/tiempos-headline/bold.woff2', variable: '--tiempos-bold' })
-const tiemposRegular = localFont({ src: './fonts/tiempos-headline/regularItalic.woff2', variable: '--tiempos-regular' })
+const tiemposBold = localFont({
+  src: './fonts/tiempos-headline/bold.woff2',
+  variable: '--tiempos-bold'
+})
+const tiemposRegularItalic = localFont({
+  src: './fonts/tiempos-headline/regularItalic.woff2',
+  variable: '--tiempos-regular-italic'
+})
 
-const fonts = [im_fell_english, inter, jetbrains_mono, poppins, tiemposBold, tiemposRegular]
+const fonts = [
+  imFellEnglish,
+  inter,
+  jetbrainsMono,
+  poppins,
+  tiemposBold,
+  tiemposRegularItalic
+]
 
 export const metadata: Metadata = {
-  description: 'odds is movie and tv show picker that helps you decide what to watch, powered by the tmdb database.',
+  description: '\'odds\' is a Movie and TV Show picker that helps you decide what to watch, powered by TMDB.',
   title: {
-    default: 'odds • Media Randomizer',
+    default: 'odds',
     template: '%s • odds'
   }
 }
@@ -28,9 +51,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       className = {fonts.map((font) => font.variable).join(' ')}
       lang = 'en'
     >
-      <body className = 'bg-dreamless-sleep flex flex-col font-inter items-center justify-start min-h-screen'>
+      <body className = 'bg-dreamless-sleep flex flex-col font-inter items-center min-h-dvh'>
         <Brand />
-        <main className = 'flex flex-col items-center justify-start w-full'>
+        <main className = 'flex flex-col items-center w-full'>
           {children}
         </main>
       </body>

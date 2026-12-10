@@ -24,7 +24,7 @@ export default async function Billboard({ details, hasBackdrop, mediaType }: Bil
   const src = imageDetails ? `${tmdbBaseImageUrl}${imageDetails.file_path}` : posterPlaceholder
 
   return (
-    <div className = 'flex gap-2 items-start justify-start p-4 w-full z-2'>
+    <div className = 'flex gap-2 items-start p-4 w-full z-2'>
       <Poster alt = {alt} imageDetails = {imageDetails!} src = {src} />
 
       <Suspense fallback = {<p>loading essential data...</p>}>

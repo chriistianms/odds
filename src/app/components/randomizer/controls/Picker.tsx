@@ -25,7 +25,7 @@ export default function Picker() {
   const selectedIndex = choices.findIndex((choice) => choice.value === selected)
 
   return (
-    <div className = 'bg-chromaphobic-black p-1 rounded-full text-lg text-wild-dove w-full'>
+    <div className = 'bg-chromaphobic-black p-1 rounded-full text-wild-dove w-full'>
       <div className = 'grid grid-cols-3 relative'>
         {selected !== null && (
           <div
@@ -42,17 +42,17 @@ export default function Picker() {
               className = 'peer sr-only'
               id = {choice.id}
               name = 'mediaType'
-              onClick = {vibrate}
               onChange = {() => {
                 setSelected(choice.value)
                 localStorage.setItem('mediaType', choice.value)
               }}
+              onClick = {vibrate}
               type = 'radio'
               value = {choice.value}
             />
 
             <label
-              className = 'duration-100 flex font-medium items-center justify-center peer-checked:text-armour-wash p-2 relative rounded-full text-center transition-colors w-full'
+              className = 'duration-100 flex font-medium items-center justify-center p-2 peer-checked:text-armour-wash relative rounded-full text-center transition-colors w-full'
               htmlFor = {choice.id}
             >
               {choice.label}

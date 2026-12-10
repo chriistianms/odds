@@ -6,8 +6,8 @@ import { vibrate } from '@/utils'
 
 export default function Essentials({ details, hasBackdrop, mediaType, releaseYear, title, tvShowRuntime = '' }: EssentialsProps) {
   const differentTitleTags = [
-    'h2',
-    'h3'
+    'h1',
+    'h2'
   ] as const
 
   const originalTitle = details.original_title ?? details.original_name ?? 'Unknown original title'
@@ -21,9 +21,9 @@ export default function Essentials({ details, hasBackdrop, mediaType, releaseYea
   ]
 
   return (
-    <div className = {`flex flex-col gap-2 items-start justify-start ${hasBackdrop && 'pt-5'}`}>
+    <div className = {`flex flex-col gap-2 items-start ${hasBackdrop && 'pt-5'}`}>
       {differentTitleTags.map((Tag) => {
-        const isFirstTitle = Tag === 'h2'
+        const isFirstTitle = Tag === 'h1'
         const isOriginalTitleDifferent = originalTitle !== title
 
         if (!isFirstTitle && !isOriginalTitleDifferent) {
@@ -38,14 +38,14 @@ export default function Essentials({ details, hasBackdrop, mediaType, releaseYea
             rel = 'noopener noreferrer'
             target = '_blank'
           >
-            <Tag className = {`${isFirstTitle ? 'font-tiempos-bold' : 'font-tiempos-regular'} leading-tight line-clamp-2 ${isFirstTitle ? 'text-2xl text-daisy-white' : 'text-dugong text-lg'} tracking-wide w-full`}>
+            <Tag className = {`${isFirstTitle ? 'font-tiempos-bold' : 'font-tiempos-regular-italic'} leading-tight line-clamp-2 ${isFirstTitle ? 'text-2xl text-daisy-white' : 'text-dugong text-lg'} tracking-wide w-full`}>
               {isFirstTitle ? title : originalTitle}
             </Tag>
           </Link>
         )
       })}
 
-      <div className = 'flex gap-1 items-center justify-start text-march-wind text-sm'>
+      <div className = 'flex gap-1 items-center text-march-wind text-sm'>
         {essentials.map((bit, key) => {
           if (!bit) return
 
