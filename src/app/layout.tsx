@@ -1,7 +1,7 @@
 import '@/app/globals.css'
 import localFont from 'next/font/local'
 import type { Metadata } from 'next'
-import { Brand } from '@/app/components/server'
+import { Header } from '@/app/components/server'
 import { IM_Fell_English, Inter, JetBrains_Mono, Poppins } from 'next/font/google'
 
 const imFellEnglish = IM_Fell_English({
@@ -52,7 +52,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       lang = 'en'
     >
       <body className = 'bg-dreamless-sleep flex flex-col font-inter items-center min-h-dvh'>
-        <Brand />
+        <Header />
         <main className = 'flex flex-col items-center w-full'>
           {children}
         </main>

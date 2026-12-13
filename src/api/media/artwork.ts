@@ -1,7 +1,7 @@
 import 'server-only'
 import type { ArtworkCategory, ArtworkImage, MediaReference } from '@/types'
 import { getBestRatedArtwork } from '@/utils'
-import { request } from '@/api'
+import { request } from '@/api/request/request'
 
 export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
   const artworkType: ArtworkCategory = 'backdrops'

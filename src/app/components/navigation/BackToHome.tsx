@@ -12,6 +12,7 @@ export default function BackToHome() {
 
   return (
     <Link
+      aria-label = 'Back to home'
       className = 'active:-translate-x-5 duration-50 transition-transform'
       href = '/'
       onClick = {vibrate}
