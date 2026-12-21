@@ -1,10 +1,10 @@
 import 'server-only'
-import type { ArtworkCategory, ArtworkImage, MediaReference } from '@/types'
-import { getBestRatedArtwork } from '@/utils'
-import { request } from '@/api/request/request'
+import type { ArtworkData, ArtworkType, MediaReference } from '@/types'
+import { getHighestRatedArtwork } from '@/utils/barrel/server'
+import { request } from '@/api/calls/request'
 
-export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
-  const artworkType: ArtworkCategory = 'backdrops'
+export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promise<ArtworkData | undefined> {
+  const artworkType: ArtworkType = 'backdrops'
 
   const res = await request({
     endpoint: `${mediaType}/${id}/images`,
@@ -21,11 +21,11 @@ export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promi
     data = await anyLanguage.json()
   }
 
-  return getBestRatedArtwork(data?.[artworkType])
+  return getHighestRatedArtwork(data?.[artworkType])
 }
 
-export async function getMediaPoster({ id, mediaType }: MediaReference): Promise<ArtworkImage | undefined> {
-  const artworkType: ArtworkCategory = 'posters'
+export async function getMediaPoster({ id, mediaType }: MediaReference): Promise<ArtworkData | undefined> {
+  const artworkType: ArtworkType = 'posters'
 
   const res = await request({
     endpoint: `${mediaType}/${id}/images`,
@@ -51,5 +51,5 @@ export async function getMediaPoster({ id, mediaType }: MediaReference): Promise
     data = await anyLanguage.json()
   }
 
-  return getBestRatedArtwork(data?.[artworkType])
+  return getHighestRatedArtwork(data?.[artworkType])
 }

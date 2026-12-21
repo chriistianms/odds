@@ -1,8 +1,11 @@
 import type { ImageProps } from 'next/image'
-import { ArtworkImage, MediaDetails, MediaDetailsProps, MediaType } from '@/types'
+import { ArtworkData } from '@/types/api/images'
+import { MediaDetails } from '@/types/media/details'
+import { MediaDetailsProps } from '@/types/media/feedback'
+import { MediaType } from '@/types/media/reference'
 
 export interface BackdropProps {
-  backdropDetails: ArtworkImage
+  backdropDetails: ArtworkData
   details: MediaDetails
 }
 
@@ -21,6 +24,6 @@ export interface EssentialsProps {
 
 export interface PosterProps {
   alt: string
-  imageDetails: ArtworkImage
+  imageDetails: ArtworkData
   src: ImageProps['src']
 }

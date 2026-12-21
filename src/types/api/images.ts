@@ -1,8 +1,8 @@
-import type { MediaReference } from '@/types'
+import type { MediaReference } from '@/types/media/reference'
 
-export type ArtworkCategory = 'backdrops' | 'posters'
+export type ArtworkType = 'backdrops' | 'posters'
 
-export interface ArtworkImage {
+export interface ArtworkData {
   file_path: string
   height: number
   vote_average: number
@@ -11,7 +11,7 @@ export interface ArtworkImage {
 }
 
 export interface ArtworkRequest extends MediaReference {
-  artworkType: ArtworkCategory
+  artworkType: ArtworkType
   includeAnyPoster?: boolean
   includeTextlessPosters?: boolean
 }

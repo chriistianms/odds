@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 import { EssentialsProps } from '@/types'
-import { tmdbPublicBaseUrl } from '@/constants'
-import { vibrate } from '@/utils'
+import { tmdbPublicBaseUrl } from '@/constants/barrel/client'
+import { vibrate } from '@/utils/barrel/client'
 
 export default function Essentials({ details, hasBackdrop, mediaType, releaseYear, title, tvShowRuntime = '' }: EssentialsProps) {
   const differentTitleTags = [

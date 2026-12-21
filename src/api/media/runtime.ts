@@ -1,7 +1,7 @@
 import 'server-only'
-import { request } from '@/api'
 import type { SeasonResponse, TvShowResponse } from '@/types'
-import { runtimeConverter } from '@/utils'
+import { request } from '@/api/calls/request'
+import { runtimeConverter } from '@/utils/barrel/server'
 
 export async function getTvShowRuntime(id: string): Promise<string | null> {
   const res = await request({

@@ -1,12 +1,8 @@
 import 'server-only'
-
 import type { MediaSelection, MediaType } from '@/types'
 import { discoverMedia } from '@/api'
 
-export async function pickRandomMedia(selection: MediaSelection): Promise<{
-  id: number
-  mediaType: MediaType
-}> {
+export async function pickRandomMedia(selection: MediaSelection): Promise<{ id: number, mediaType: MediaType }> {
   const mediaType =
     selection === 'all'
       ? Math.random() < 0.5
@@ -20,7 +16,7 @@ export async function pickRandomMedia(selection: MediaSelection): Promise<{
     discovery.results[Math.floor(Math.random() * discovery.results.length)]
 
   if (!candidate) {
-    throw new Error(`No ${mediaType} results found on page ${page}.`)
+    throw new Error(`no ${mediaType} results found on page ${page}.`)
   }
 
   return { id: candidate.id, mediaType }

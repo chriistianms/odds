@@ -1,5 +1,5 @@
+import Masthead from '@/app/components/media/hero/Masthead'
 import type { MediaDetailsProps } from '@/types'
-import { Masthead } from '@/app/components/server'
 
 export default function Renderer({ details, mediaType }: MediaDetailsProps) {
   return (

@@ -1,5 +1,5 @@
 import { MediaCertification, MediaReference, MovieCertificationResponse, TvCertificationResponse } from '@/types'
-import { request } from '@/api'
+import { request } from '@/api/calls/request'
 
 const noUsRating: MediaCertification = {
   certification: 'No US rating',

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { BackdropProps } from '@/types'
-import { tmdbBaseImageUrl } from '@/constants'
+import { tmdbBaseImageUrl } from '@/constants/barrel/client'
 
 export default async function Backdrop({ backdropDetails, details }: BackdropProps) {
   if (!backdropDetails) return null

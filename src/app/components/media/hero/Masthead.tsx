@@ -1,4 +1,5 @@
-import { Backdrop, Billboard } from '@/app/components/server'
+import Backdrop from '@/app/components/media/hero/Backdrop'
+import Billboard from '@/app/components/media/hero/billboard/Billboard'
 import { MediaDetailsProps } from '@/types'
 import { Suspense } from 'react'
 import { getMediaBackdrop } from '@/api'

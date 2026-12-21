@@ -1,9 +1,9 @@
 'use client'
 
+import BackToHome from '@/app/components/navigation/BackToHome'
 import Link from 'next/link'
-import { BackToHome } from '@/app/components/client'
 import { Suspense } from 'react'
-import { vibrate } from '@/utils'
+import { vibrate } from '@/utils/barrel/client'
 
 export default function Header() {
   return (

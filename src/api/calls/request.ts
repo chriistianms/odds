@@ -1,8 +1,8 @@
 import 'server-only'
-import type { RequestParameters } from '@/types'
-import { tmdbApiKey, tmdbBaseUrl } from '@/constants/server'
+import type { RequestParams } from '@/types'
+import { tmdbApiKey, tmdbBaseUrl } from '@/constants/barrel/server'
 
-export async function request({ endpoint, params = {} }: RequestParameters) {
+export async function request({ endpoint, params = {} }: RequestParams) {
   if (!tmdbApiKey) throw new Error('tmdb_api_key is not configured.')
   if (!tmdbBaseUrl) throw new Error('api_url is not configured.')
 

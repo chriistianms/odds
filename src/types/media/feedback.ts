@@ -1,14 +1,7 @@
-import type { MediaDetails, MediaType } from '@/types'
+import type { MediaDetails } from '@/types/media/details'
+import { MediaType } from '@/types/media/reference'
 
 export interface MediaDetailsProps {
   details: MediaDetails
   mediaType: MediaType
-}
-
-export interface MissingMediaProps {
-  id: string
-}
-
-export interface UnsupportedMediaProps {
-  mediaType: string
 }

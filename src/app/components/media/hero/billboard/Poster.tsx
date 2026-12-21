@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { IconX } from '@tabler/icons-react'
 import { PosterProps } from '@/types'
 import { useRef } from 'react'
-import { vibrate } from '@/utils'
+import { vibrate } from '@/utils/barrel/client'
 
 export default function Poster({ alt, imageDetails, src }: PosterProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -44,7 +44,7 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
 
           <Image
             alt = {alt}
-            className = 'object-contain p-4 animate-poster-grow'
+            className = 'animate-poster-grow object-contain p-4'
             fill
             loading = 'eager'
             sizes = '100vw'

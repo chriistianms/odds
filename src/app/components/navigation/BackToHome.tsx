@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { IconArrowLeft } from '@tabler/icons-react'
 import { usePathname } from 'next/navigation'
-import { vibrate } from '@/utils'
+import { vibrate } from '@/utils/barrel/client'
 
 export default function BackToHome() {
   const pathname = usePathname()
@@ -17,9 +17,7 @@ export default function BackToHome() {
       href = '/'
       onClick = {vibrate}
     >
-      <IconArrowLeft
-        size = {30}
-      />
+      <IconArrowLeft size = {30} />
     </Link>
   )
 }
