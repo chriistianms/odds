@@ -10,11 +10,11 @@ const pauseAtStart = 250
 const typeSpeed = 60
 
 export default function TypingHeading() {
-  const [visibleText, setVisibleText] = useState('')
+  const [visibleText, setVisibleText] = useState(title)
 
   useEffect(() => {
-    let deleting = false
-    let index = 0
+    let deleting = true
+    let index = title.length
     let timeoutId: number
 
     const step = () => {
@@ -42,7 +42,7 @@ export default function TypingHeading() {
       }
     }
 
-    timeoutId = window.setTimeout(step, typeSpeed)
+    timeoutId = window.setTimeout(step, pauseAtEnd)
 
     return () => window.clearTimeout(timeoutId)
   }, [])
