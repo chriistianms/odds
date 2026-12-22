@@ -47,7 +47,7 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
             className = 'animate-poster-grow object-contain p-4'
             fill
             loading = 'eager'
-            sizes = '100vw'
+            sizes = '(max-width: 640px) 92vw, 66.7vh'
             src = {src}
           />
         </div>

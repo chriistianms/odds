@@ -16,7 +16,7 @@ export async function getTvShowRuntime(id: string): Promise<string | null> {
       })
 
       const season: SeasonResponse = await seasonRes.json()
-      return season.episodes
+      return season.episodes ?? []
     })
   )
 

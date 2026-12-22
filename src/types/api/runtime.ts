@@ -1,5 +1,5 @@
 export interface SeasonResponse {
-  episodes: Array<{ runtime: number | null }>
+  episodes?: Array<{ runtime: number | null }>
 }
 
 export interface TvShowResponse {
