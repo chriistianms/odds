@@ -1,10 +1,12 @@
-import Masthead from '@/app/components/media/hero/Masthead'
+import Hero from '@/app/components/media/hero/Hero'
 import type { MediaDetailsProps } from '@/types'
 
 export default function Renderer({ details, mediaType }: MediaDetailsProps) {
   return (
     <>
-      <Masthead details = {details} mediaType = {mediaType} />
+      <Hero details = {details} mediaType = {mediaType} />
+
+      {/* <Ratings details = {details} /> */}
     </>
   )
 }

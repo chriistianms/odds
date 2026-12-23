@@ -53,7 +53,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     >
       <body className = 'bg-dreamless-sleep flex flex-col font-inter items-center min-h-dvh'>
         <Header />
-        <main className = 'flex flex-col items-center w-full'>
+        <main className = 'flex flex-1 flex-col items-center w-full'>
           {children}
         </main>
       </body>

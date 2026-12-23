@@ -4,7 +4,7 @@ import { MediaDetailsProps } from '@/types'
 import { Suspense } from 'react'
 import { getMediaBackdrop } from '@/api'
 
-export default async function Masthead({ details, mediaType }: MediaDetailsProps) {
+export default async function Hero({ details, mediaType }: MediaDetailsProps) {
   const backdropDetails = await getMediaBackdrop({ id: String(details.id), mediaType })
 
   return (

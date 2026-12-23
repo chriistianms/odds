@@ -1,1 +1,1 @@
-export { tmdbApiKey, tmdbBaseUrl } from '@/constants/api/endpoint'
+export { reeldbApiKey, reeldbBaseUrl, tmdbApiKey, tmdbBaseUrl } from '@/constants/api/endpoints'
