@@ -2,7 +2,7 @@ export type { ArtworkData, ArtworkRequest, ArtworkType } from '@/types/api/image
 export type { BackdropProps, BillboardProps, EssentialsProps, PosterProps } from '@/types/media/hero'
 export type { DiscoveryParameters, MediaReference, MediaType } from '@/types/media/reference'
 export type { DiscoveryResponse } from '@/types/api/discovery'
-export type { InvalidMediaPageParams } from '@/types/media/unsupported'
+export type { InvalidMediaPageParams } from '@/types/media/url'
 export type { MediaCertification, MovieCertificationResponse, TvCertificationResponse } from '@/types/api/certification'
 export type { MediaChoice, MediaSelection } from '@/types/media/selection'
 export type { MediaDetails } from '@/types/media/details'

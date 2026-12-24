@@ -18,9 +18,7 @@ export default function UnsupportedUrl({ errorType, invalidParam }: InvalidMedia
     <section
       className = 'flex flex-1 flex-col gap-5 items-center justify-center px-6 text-center w-full'
     >
-      <h1
-        className = 'font-tiempos-bold text-2xl text-daisy-white tracking-wider'
-      >
+      <h1 className = 'font-tiempos-bold text-2xl text-daisy-white tracking-wider'>
         Unsupported {textsVariants[redirect][0]}
       </h1>
 
