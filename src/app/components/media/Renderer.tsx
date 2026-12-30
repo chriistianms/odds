@@ -1,3 +1,4 @@
+import Details from '@/app/components/media/details/Details'
 import Hero from '@/app/components/media/hero/Hero'
 import type { MediaDetailsProps } from '@/types'
 
@@ -6,7 +7,7 @@ export default function Renderer({ details, mediaType }: MediaDetailsProps) {
     <>
       <Hero details = {details} mediaType = {mediaType} />
 
-      {/* <Ratings details = {details} /> */}
+      <Details details = {details} mediaType = {mediaType} />
     </>
   )
 }

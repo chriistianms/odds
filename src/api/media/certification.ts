@@ -1,5 +1,5 @@
 import { MediaCertification, MediaReference, MovieCertificationResponse, TvCertificationResponse } from '@/types'
-import { request } from '@/api/calls/request'
+import { request } from '@/api/calls/requests'
 
 const noUsRating: MediaCertification = {
   certification: 'No US rating',
@@ -8,6 +8,7 @@ const noUsRating: MediaCertification = {
 
 export async function getMediaCertification({ id, mediaType }: MediaReference): Promise<MediaCertification | null> {
   const res = await request({
+    db: 'tmdb',
     endpoint: `${mediaType}/${id}/${mediaType === 'movie' ? 'release_dates' : 'content_ratings'}`
   })
 

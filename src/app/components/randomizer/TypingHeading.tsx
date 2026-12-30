@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 
 const title = 'What are we\nwatching\ntoday?'

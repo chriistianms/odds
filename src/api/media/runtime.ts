@@ -1,10 +1,10 @@
-import 'server-only'
 import type { SeasonResponse, TvShowResponse } from '@/types'
-import { request } from '@/api/calls/request'
+import { request } from '@/api/calls/requests'
 import { runtimeConverter } from '@/utils/barrel/server'
 
 export async function getTvShowRuntime(id: string): Promise<string | null> {
   const res = await request({
+    db: 'tmdb',
     endpoint: `tv/${id}`
   })
 
@@ -12,6 +12,7 @@ export async function getTvShowRuntime(id: string): Promise<string | null> {
   const seasons = await Promise.all(
     show.seasons.map(async ({ season_number }) => {
       const seasonRes = await request({
+        db: 'tmdb',
         endpoint: `tv/${id}/season/${season_number}`
       })
 

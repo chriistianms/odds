@@ -1,33 +1,44 @@
-import 'server-only'
 import type { ArtworkData, ArtworkType, MediaReference } from '@/types'
-import { getHighestRatedArtwork } from '@/utils/barrel/server'
-import { request } from '@/api/calls/request'
+import { request } from '@/api/calls/requests'
 
 export async function getMediaBackdrop({ id, mediaType }: MediaReference): Promise<ArtworkData | undefined> {
   const artworkType: ArtworkType = 'backdrops'
 
   const res = await request({
+    db: 'tmdb',
     endpoint: `${mediaType}/${id}/images`,
-    params: { include_image_language: 'en,null' }
+    params: { include_image_language: 'null' }
   })
 
   let data = await res.json()
 
   if (!data?.[artworkType]?.[0]) {
+    const alternative = await request ({
+      db: 'tmdb',
+      endpoint: `${mediaType}/${id}/images`,
+      params: { include_image_language: 'en' }
+    })
+
+    data = await alternative.json()
+  }
+
+  if (!data?.[artworkType]?.[0]) {
     const anyLanguage = await request({
+      db: 'tmdb',
       endpoint: `${mediaType}/${id}/images`
     })
 
     data = await anyLanguage.json()
   }
 
-  return getHighestRatedArtwork(data?.[artworkType])
+  return data[artworkType][0]
 }
 
 export async function getMediaPoster({ id, mediaType }: MediaReference): Promise<ArtworkData | undefined> {
   const artworkType: ArtworkType = 'posters'
 
   const res = await request({
+    db: 'tmdb',
     endpoint: `${mediaType}/${id}/images`,
     params: { include_image_language: 'en' }
   })
@@ -36,6 +47,7 @@ export async function getMediaPoster({ id, mediaType }: MediaReference): Promise
 
   if (!data?.[artworkType]?.[0]) {
     const alternative = await request({
+      db: 'tmdb',
       endpoint: `${mediaType}/${id}/images`,
       params: { include_image_language: 'en,null' }
     })
@@ -45,11 +57,12 @@ export async function getMediaPoster({ id, mediaType }: MediaReference): Promise
 
   if (!data?.[artworkType]?.[0]) {
     const anyLanguage = await request({
+      db: 'tmdb',
       endpoint: `${mediaType}/${id}/images`
     })
 
     data = await anyLanguage.json()
   }
 
-  return getHighestRatedArtwork(data?.[artworkType])
+  return data[artworkType][0]
 }

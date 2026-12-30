@@ -7,6 +7,7 @@ export type { MediaCertification, MovieCertificationResponse, TvCertificationRes
 export type { MediaChoice, MediaSelection } from '@/types/media/selection'
 export type { MediaDetails } from '@/types/media/details'
 export type { MediaDetailsProps } from '@/types/media/feedback'
+export type { MediaIdsResponse, MediaRating, MediaRatingsResponse } from '@/types/api/ratings'
 export type { MediaRouteProps } from '@/types/media/route'
 export type { RequestParams } from '@/types/api/core'
 export type { SeasonResponse, TvShowResponse } from '@/types/api/runtime'

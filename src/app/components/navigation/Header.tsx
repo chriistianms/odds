@@ -1,5 +1,3 @@
-'use client'
-
 import BackToHome from '@/app/components/navigation/BackToHome'
 import Link from 'next/link'
 import { Suspense } from 'react'

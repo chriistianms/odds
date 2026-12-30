@@ -21,6 +21,18 @@
   50% { opacity: 0; }
 }
 
+@layer utilities {
+  .always-show-scrollbar::-webkit-scrollbar {
+    -webkit-appearance: none;
+    height: 5px;
+  }
+
+  .always-show-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-daisy-white);
+    border-radius: 2px;
+  }
+}
+
 @theme {
   --animate-poster-grow: poster-grow 220ms;
   --animate-selector-pill-enter: selector-pill-enter 100ms;
@@ -50,6 +62,7 @@
   --font-im-fell-english: var(--im-fell-english);
   --font-inter: var(--inter);
   --font-jetbrains-mono: var(--jetbrains-mono);
+  --font-lato: var(--lato);
   --font-poppins: var(--poppins);
   --font-tiempos-bold: var(--tiempos-bold);
   --font-tiempos-regular-italic: var(--tiempos-regular-italic);

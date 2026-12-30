@@ -1,0 +1,6 @@
+export const imdbPublicBaseUrl = 'https://imdb.com'
+export const letterboxdPublicBaseUrl = 'https://letterboxd.com'
+export const mdblistPublicBaseUrl = 'https://mdblist.com'
+export const metacriticPublicBaseUrl = 'https://metacritic.com'
+export const rogerEbertPublicBaseUrl = 'https://rogerebert.com'
+export const rottenTomatoesPublicBaseUrl = 'https://rottentomatoes.com'

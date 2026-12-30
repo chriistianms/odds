@@ -1,9 +1,9 @@
-import 'server-only'
 import type { DiscoveryParameters, DiscoveryResponse, MediaDetails, MediaReference } from '@/types'
-import { request } from '@/api/calls/request'
+import { request } from '@/api/calls/requests'
 
 export async function discoverMedia({ mediaType, page }: DiscoveryParameters): Promise<DiscoveryResponse> {
   const res = await request({
+    db: 'tmdb',
     endpoint: `discover/${mediaType}`,
     params: { page, include_adult: true }
   })
@@ -13,6 +13,7 @@ export async function discoverMedia({ mediaType, page }: DiscoveryParameters): P
 
 export async function getMediaDetails({ id, mediaType }: MediaReference): Promise<MediaDetails | null> {
   const res = await request({
+    db: 'tmdb',
     endpoint: `${mediaType}/${id}`
   })
 

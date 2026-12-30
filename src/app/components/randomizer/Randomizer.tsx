@@ -1,5 +1,3 @@
-'use client'
-
 import Picker from '@/app/components/randomizer/controls/Picker'
 import Submit from '@/app/components/randomizer/controls/Submit'
 import { randomizeMedia } from '@/app/actions'

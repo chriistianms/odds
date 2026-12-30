@@ -1,4 +1,3 @@
-import 'server-only'
 import type { MediaSelection, MediaType } from '@/types'
 import { discoverMedia } from '@/api'
 

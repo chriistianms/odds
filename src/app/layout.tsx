@@ -1,8 +1,8 @@
 import '@/app/globals.css'
-import localFont from 'next/font/local'
 import type { Metadata } from 'next'
 import { Header } from '@/app/components/barrel/client'
-import { IM_Fell_English, Inter, JetBrains_Mono, Poppins } from 'next/font/google'
+import { IM_Fell_English, Inter, JetBrains_Mono, Lato, Poppins } from 'next/font/google'
+import { tiemposBold, tiemposRegularItalic } from '@/app/fonts'
 
 const imFellEnglish = IM_Fell_English({
   variable: '--im-fell-english',
@@ -14,24 +14,20 @@ const inter = Inter({
 const jetbrainsMono = JetBrains_Mono({
   variable: '--jetbrains-mono'
 })
+const lato = Lato({
+  variable: '--lato',
+  weight: '700'
+})
 const poppins = Poppins({
   variable: '--poppins',
   weight: '600'
-})
-
-const tiemposBold = localFont({
-  src: './fonts/tiempos-headline/bold.woff2',
-  variable: '--tiempos-bold'
-})
-const tiemposRegularItalic = localFont({
-  src: './fonts/tiempos-headline/regularItalic.woff2',
-  variable: '--tiempos-regular-italic'
 })
 
 const fonts = [
   imFellEnglish,
   inter,
   jetbrainsMono,
+  lato,
   poppins,
   tiemposBold,
   tiemposRegularItalic

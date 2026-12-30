@@ -33,7 +33,7 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
       <dialog className = 'bg-transparent fixed h-dvh inset-0 max-h-none max-w-none w-screen' ref = {dialogRef}>
         <div className = 'bg-armour-wash/90 flex h-full items-center justify-center relative w-full'>
           <button
-            className = 'absolute bg-thamar-black border-2 border-armour-wash p-2 right-4 rounded-full text-cows-milk top-4 z-3'
+            className = 'absolute bg-thamar-black border-2 border-armour-wash p-2 right-4 rounded-full text-cows-milk top-4 z-2'
             onClick = {() => {
               vibrate()
               dialogRef.current?.close()

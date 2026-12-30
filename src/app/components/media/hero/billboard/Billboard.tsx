@@ -1,9 +1,9 @@
 import Essentials from '@/app/components/media/hero/billboard/Essentials'
 import Poster from '@/app/components/media/hero/billboard/Poster'
-import posterPlaceholder from '@/assets/media/placeholder.webp'
 import { BillboardProps } from '@/types'
 import { Suspense } from 'react'
 import { getMediaPoster, getTvShowRuntime } from '@/api'
+import { posterPlaceholder } from '@/assets'
 import { runtimeConverter } from '@/utils/barrel/server'
 import { tmdbBaseImageUrl } from '@/constants/barrel/client'
 
@@ -21,10 +21,10 @@ export default async function Billboard({ details, hasBackdrop, mediaType }: Bil
   const src = imageDetails ? `${tmdbBaseImageUrl}${imageDetails.file_path}` : posterPlaceholder
 
   return (
-    <div className = 'flex gap-2 items-start p-4 w-full z-2'>
+    <div className = 'flex gap-2 items-start p-4 w-full z-1'>
       <Poster alt = {alt} imageDetails = {imageDetails!} src = {src} />
 
-      <Suspense fallback = {<p>loading essential data...</p>}>
+      <Suspense fallback = {null}>
         <Essentials
           details = {details}
           hasBackdrop = {hasBackdrop}
