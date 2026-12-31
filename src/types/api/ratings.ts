@@ -14,9 +14,10 @@ export interface MediaIdsResponse {
 }
 
 export interface MediaRating {
-  rating: number
-  votes?: number | null
   certified_fresh?: boolean
+  rating: number
+  verified_hot?: boolean
+  votes?: number | null
 }
 
 export type MediaRatingsResponse = Record<string, MediaRating | null>

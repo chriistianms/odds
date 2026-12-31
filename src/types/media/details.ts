@@ -8,9 +8,11 @@ export interface MediaDetails {
   original_name: string
   original_title: string
   overview: string
+  popularity: number
   poster_path: string | null
   release_date: string
   runtime: number
   tagline: string
   title: string
+  vote_count: number
 }

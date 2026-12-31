@@ -52,6 +52,17 @@ export async function sortRatings(details: MediaDetails, mediaType: MediaType) {
 
   const rottenTomatoesFallbackUrl = `${rottenTomatoesPublicBaseUrl}/search?search=${encodedTitle}`
 
+  const releaseDate = details.release_date ? new Date(details.release_date) : null
+  const isPostVerifiedLaunch = releaseDate !== null && !Number.isNaN(releaseDate.getTime()) && releaseDate >= new Date('2019-05-01')
+
+  const audienceRating = ratingValues.tomatoes_audience?.rating
+  const audienceVotes = ratingValues.tomatoes_audience?.votes ?? 0
+
+  const isLikelyWideRelease = (details.popularity ?? 0) >= 20 || (details.vote_count ?? 0) >= 500
+  const minVerifiedVotes = isLikelyWideRelease ? 500 : 250
+
+  const isVerifiedHot = ratingValues.tomatoes_audience?.verified_hot ?? (mediaType === 'movie' && isPostVerifiedLaunch && typeof audienceRating === 'number' && audienceRating >= 90 && audienceVotes >= minVerifiedVotes)
+
   const sortedRatings = [
       {
         alt: 'IMDb\'s',
@@ -119,6 +130,7 @@ export async function sortRatings(details: MediaDetails, mediaType: MediaType) {
         alt: 'Rotten Tomatoes Critics\'',
         base: '%',
         certified: rottenTomatoesCertified,
+        certifiedFresh: ratingValues.tomatoes?.certified_fresh,
         fresh: rottenTomatoesFresh,
         href: hrefValues.links?.rottentomatoes ?? rottenTomatoesFallbackUrl,
         key: 'rottenTomatoesCritics',
@@ -135,9 +147,10 @@ export async function sortRatings(details: MediaDetails, mediaType: MediaType) {
         negative: rottenTomatoesNegative,
         nullAsset: rottenTomatoesUsersNull,
         positive: rottenTomatoesPositive,
-        rating: ratingValues.tomatoes_audience?.rating,
+        rating: audienceRating,
         verified: rottenTomatoesVerified,
-        votes: votesConverter(ratingValues.tomatoes_audience?.votes)
+        verifiedHot: isVerifiedHot,
+        votes: votesConverter(audienceVotes)
       },
       {
         alt: 'TMDB\'s',

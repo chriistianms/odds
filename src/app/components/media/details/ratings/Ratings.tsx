@@ -33,24 +33,24 @@ export default async function Ratings({ details, mediaType }: { details: MediaDe
         const hasRating = rating.rating && rating.rating !== -1
         const hasVoteCount = rating.key !== 'mdblist' && rating.key !== 'rogerEbert' && rating.rating !== undefined
 
-        let ratingIcon = rating.validAsset;
+        let ratingIcon = rating.validAsset
 
         if (hasRating && typeof rating.rating === 'number') {
           if (rating.key === 'rottenTomatoesCritics') {
-            if (rating.rating >= 75) {
-              ratingIcon = rating.certified;
+            if (rating.certifiedFresh) {
+              ratingIcon = rating.certified
             } else if (rating.rating >= 60) {
-              ratingIcon = rating.fresh;
+              ratingIcon = rating.fresh
             } else {
-              ratingIcon = rating.rotten;
+              ratingIcon = rating.rotten
             }
           } else if (rating.key === 'rottenTomatoesUsers') {
-            if (rating.rating >= 90) {
-              ratingIcon = rating.verified;
+            if (rating.verifiedHot) {
+              ratingIcon = rating.verified
             } else if (rating.rating >= 60) {
-              ratingIcon = rating.positive;
+              ratingIcon = rating.positive
             } else {
-              ratingIcon = rating.negative;
+              ratingIcon = rating.negative
             }
           }
         }
