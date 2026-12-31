@@ -1,24 +1,26 @@
 'use client'
 
 import Image from 'next/image'
+import TrailerLink from '@/app/components/media/hero/TrailerLink'
 import { IconX } from '@tabler/icons-react'
 import { PosterProps } from '@/types'
 import { useRef } from 'react'
 import { vibrate } from '@/utils/barrel/client'
 
-export default function Poster({ alt, imageDetails, src }: PosterProps) {
+export default function Poster({ alt, hasBackdrop, imageDetails, src, trailerHref }: PosterProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   return (
     <>
-      <button
-        onClick = {() => {
-          vibrate()
-          dialogRef.current?.showModal()
-        }}
-        type = 'button'
-      >
-        <div className = 'aspect-[2/3] border-3 border-coconut-butter h-45 rounded-md shrink-0'>
+      <div className = 'aspect-[2/3] border-3 border-coconut-butter h-45 relative rounded-md shrink-0'>
+        <button
+          className = 'block h-full w-full'
+          onClick = {() => {
+            dialogRef.current?.showModal()
+            vibrate()
+          }}
+          type = 'button'
+        >
           <Image
             alt = {alt}
             className = 'h-full rounded-xs w-full'
@@ -27,8 +29,10 @@ export default function Poster({ alt, imageDetails, src }: PosterProps) {
             src = {src}
             width = {imageDetails?.width}
           />
-        </div>
-      </button>
+        </button>
+
+        {!hasBackdrop && <TrailerLink href = {trailerHref} place = 'poster' />}
+      </div>
 
       <dialog className = 'bg-transparent fixed h-dvh inset-0 max-h-none max-w-none w-screen' ref = {dialogRef}>
         <div className = 'bg-armour-wash/90 flex h-full items-center justify-center relative w-full'>

@@ -7,7 +7,7 @@ import { posterPlaceholder } from '@/assets'
 import { runtimeConverter } from '@/utils/barrel/server'
 import { tmdbBaseImageUrl } from '@/constants/barrel/client'
 
-export default async function Billboard({ details, hasBackdrop, mediaType }: BillboardProps) {
+export default async function Billboard({ details, hasBackdrop, mediaType, trailerHref }: BillboardProps) {
   const mediaId = String(details.id)
 
   const imageDetails = await getMediaPoster({ id: mediaId, mediaType })
@@ -22,7 +22,7 @@ export default async function Billboard({ details, hasBackdrop, mediaType }: Bil
 
   return (
     <div className = 'flex gap-2 items-start p-4 w-full z-1'>
-      <Poster alt = {alt} imageDetails = {imageDetails!} src = {src} />
+      <Poster alt = {alt} hasBackdrop = {hasBackdrop} imageDetails = {imageDetails!} src = {src} trailerHref = {trailerHref} />
 
       <Suspense fallback = {null}>
         <Essentials

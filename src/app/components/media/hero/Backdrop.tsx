@@ -1,8 +1,9 @@
 import Image from 'next/image'
+import TrailerLink from '@/app/components/media/hero/TrailerLink'
 import { BackdropProps } from '@/types'
 import { tmdbBaseImageUrl } from '@/constants/barrel/client'
 
-export default async function Backdrop({ backdropDetails, details }: BackdropProps) {
+export default async function Backdrop({ backdropDetails, details, trailerHref }: BackdropProps) {
   if (!backdropDetails) return null
 
   const releaseYear = (details.release_date ?? details.first_air_date)?.slice(0, 4) || 'Unknown year'
@@ -21,8 +22,10 @@ export default async function Backdrop({ backdropDetails, details }: BackdropPro
 
       <div
         aria-hidden = 'true'
-        className = 'absolute bg-linear-to-b bottom-0 from-transparent h-60 inset-x-0 pointer-events-none to-dreamless-sleep via-dreamless-sleep/55'
+        className = '-bottom-1 absolute bg-linear-to-b from-transparent h-60 inset-x-0 pointer-events-none to-dreamless-sleep via-dreamless-sleep/55'
       />
+
+      <TrailerLink href = {trailerHref} place = 'backdrop' />
     </div>
   )
 }

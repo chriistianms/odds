@@ -7,10 +7,12 @@ import { MediaType } from '@/types/media/reference'
 export interface BackdropProps {
   backdropDetails: ArtworkData
   details: MediaDetails
+  trailerHref: string
 }
 
 export interface BillboardProps extends MediaDetailsProps {
   hasBackdrop: boolean
+  trailerHref: string
 }
 
 export interface EssentialsProps {
@@ -24,6 +26,8 @@ export interface EssentialsProps {
 
 export interface PosterProps {
   alt: string
+  hasBackdrop: boolean
   imageDetails: ArtworkData
   src: ImageProps['src']
+  trailerHref: string
 }

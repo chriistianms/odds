@@ -36,10 +36,10 @@ export default function ScrollShadow({ children }: { children: ReactNode }) {
       </div>
 
       {edges.left && (
-        <div aria-hidden className = 'absolute bg-gradient-to-r from-dreamless-sleep inset-y-0 left-0 pointer-events-none to-transparent via-dreamless-sleep/80 w-8' />
+        <div aria-hidden className = '-inset-y-1 -left-1 absolute bg-gradient-to-r from-dreamless-sleep pointer-events-none to-transparent via-dreamless-sleep/80 w-8' />
       )}
       {edges.right && (
-        <div aria-hidden className = 'absolute bg-gradient-to-l from-dreamless-sleep inset-y-0 pointer-events-none right-0 to-transparent via-dreamless-sleep/80 w-8' />
+        <div aria-hidden className = '-inset-y-1 -right-1 absolute bg-gradient-to-l from-dreamless-sleep pointer-events-none to-transparent via-dreamless-sleep/80 w-8' />
       )}
     </div>
   )
