@@ -1,8 +1,8 @@
 import '@/app/globals.css'
 import type { Metadata } from 'next'
 import { Header } from '@/app/components/barrel/client'
-import { IM_Fell_English, Inter, JetBrains_Mono, Lato, Poppins } from 'next/font/google'
-import { tiemposBold, tiemposRegularItalic } from '@/app/fonts'
+import { IM_Fell_English, Inter, JetBrains_Mono, Lato, Newsreader, Poppins } from 'next/font/google'
+import { satoshiBold, tiemposBold, tiemposRegularItalic } from '@/app/fonts'
 
 const imFellEnglish = IM_Fell_English({
   variable: '--im-fell-english',
@@ -18,6 +18,9 @@ const lato = Lato({
   variable: '--lato',
   weight: '700'
 })
+const newsreader = Newsreader({
+  variable: '--newsreader',
+})
 const poppins = Poppins({
   variable: '--poppins',
   weight: '600'
@@ -28,7 +31,9 @@ const fonts = [
   inter,
   jetbrainsMono,
   lato,
+  newsreader,
   poppins,
+  satoshiBold,
   tiemposBold,
   tiemposRegularItalic
 ]

@@ -11,5 +11,6 @@ export interface MediaDetails {
   poster_path: string | null
   release_date: string
   runtime: number
+  tagline: string
   title: string
 }

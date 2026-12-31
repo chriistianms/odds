@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState
-} from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 export default function ScrollShadow({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
