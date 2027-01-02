@@ -11,7 +11,7 @@ export default function Blurb({ details }: { details: MediaDetails }) {
 
 	return (
 		<div className = 'flex flex-col gap-2 items-start w-full'>
-			<h4 className = 'font-satoshi-bold text-pewter-ring uppercase'>{details.tagline}</h4>
+			{details.tagline && <h4 className = 'font-satoshi-bold text-pewter-ring uppercase'>{details.tagline}</h4>}
 
 			<div
 				className = 'font-medium font-newsreader text-santo tracking-wide w-full wrap-break-word'

@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 const lato = Lato({
   variable: '--lato',
-  weight: '700'
+  weight: ['700', '900']
 })
 const newsreader = Newsreader({
   variable: '--newsreader',

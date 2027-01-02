@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import RatingLink from '@/app/components/media/details/ratings/RatingLink'
-import ScrollShadow from '@/app/components/media/details/ratings/ScrollShadow'
+import MediaDetailsLink from '@/app/components/media/details/MediaDetailsLink'
+import ScrollShadow from '@/app/components/media/details/ScrollShadow'
 import { MediaDetails, MediaType } from '@/types'
 import { sortRatings } from '@/utils/barrel/server'
 
@@ -56,7 +56,7 @@ export default async function Ratings({ details, mediaType }: { details: MediaDe
         }
 
         return (
-          <RatingLink href = {rating.href} key = {rating.key}>
+          <MediaDetailsLink href = {rating.href} key = {rating.key} place = {'ratings'}>
             <div className = 'flex gap-2 items-start'>
               <Image
                 alt = {`${rating.alt} logo`}
@@ -83,7 +83,7 @@ export default async function Ratings({ details, mediaType }: { details: MediaDe
                 {rating.votes} votes
               </p>
             )}
-          </RatingLink>
+          </MediaDetailsLink>
         )
       })}
     </ScrollShadow>

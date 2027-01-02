@@ -11,8 +11,7 @@ export default function TrailerLink({ href, place }: { href: string, place: 'bac
 
   return (
     <Link
-      aria-label = 'Watch trailer'
-      className = {`absolute bg-thamar-black/65 flex items-center justify-center left-1/2 rounded-full text-cows-milk top-1/2 transition -translate-x-1/2 -translate-y-1/2 z-1 hover:bg-thamar-black/85 hover:scale-105 ${isBackdrop ? 'size-14' : 'size-11'}`}
+      className = {`-translate-x-1/2 -translate-y-1/2 absolute bg-thamar-black/65 flex items-center justify-center left-1/2 rounded-full ${isBackdrop ? 'size-14' : 'size-11'} text-cows-milk top-1/2 transition z-1`}
       href = {href}
       onClick = {vibrate}
       rel = 'noopener noreferrer'

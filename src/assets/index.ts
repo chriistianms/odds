@@ -11,6 +11,7 @@ export { default as metacriticMustWatch } from './media/ratings/metacritic/must-
 export { default as metacriticUsersNull } from './media/ratings/metacritic/users-null.webp'
 export { default as metacriticUsersValid } from './media/ratings/metacritic/users-valid.webp'
 export { default as posterPlaceholder } from './media/hero/placeholder.webp'
+export { default as profilePlaceholder } from './media/credits/placeholder.webp'
 export { default as rogerEbertNull } from './media/ratings/roger-ebert/null.webp'
 export { default as rogerEbertValid } from './media/ratings/roger-ebert/valid.webp'
 export { default as rottenTomatoesCertified } from './media/ratings/rotten-tomatoes/certified.webp'
